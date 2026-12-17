@@ -29,6 +29,7 @@ import {
   workExperience,
   groupExperience,
   formatDate,
+  resumeUpdatedAt,
   formatPeriod as formatPeriodFor,
 } from "@/data/content";
 
@@ -46,7 +47,9 @@ import {
 const Resume = () => {
   const { t, language } = useTranslation();
 
-  const updatedAt = new Date().toLocaleDateString(language === "pt" ? "pt-BR" : "en-US", {
+  // Data fixa: com new Date() o currículo dizia "atualizado" no mês em que
+  // fosse aberto, e o HTML pré-renderizado saía com a data do build.
+  const updatedAt = new Date(`${resumeUpdatedAt}-15T12:00:00`).toLocaleDateString(language === "pt" ? "pt-BR" : "en-US", {
     month: "long",
     year: "numeric",
   });
@@ -165,7 +168,7 @@ const Resume = () => {
                         />
                       )}
                       <div className="flex flex-1 flex-col sm:flex-row sm:items-center justify-between gap-1">
-                        <h3 className="font-semibold">{group.company}</h3>
+                        <h3 className="font-bold">{group.company}</h3>
                         <span className="flex items-center gap-1.5 text-xs text-muted-foreground font-mono">
                           <Calendar className="w-3 h-3" aria-hidden="true" />
                           {formatPeriod(group.startDate, group.endDate)}
@@ -231,7 +234,7 @@ const Resume = () => {
                   >
                     <div className="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-background border-2 border-primary print:hidden" />
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-1">
-                      <h3 className="font-semibold">{edu.degree[language]}</h3>
+                      <h3 className="font-bold">{edu.degree[language]}</h3>
                       <span className="flex items-center gap-1.5 text-xs text-muted-foreground font-mono">
                         <Calendar className="w-3 h-3" aria-hidden="true" />
                         {formatPeriod(edu.startDate, edu.endDate)}
@@ -267,7 +270,7 @@ const Resume = () => {
                   >
                     <div className="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-background border-2 border-primary print:hidden" />
                     <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 mb-1">
-                      <h3 className="font-semibold">{item.title[language]}</h3>
+                      <h3 className="font-bold">{item.title[language]}</h3>
                       <span className="flex items-center gap-1.5 text-xs text-muted-foreground font-mono shrink-0">
                         <Calendar className="w-3 h-3" aria-hidden="true" />
                         {formatDate(item.date, language)}
@@ -330,14 +333,14 @@ const Resume = () => {
                 {featuredProjects.map((project) => (
                   <article key={project.title.pt}>
                     <div className="flex items-center gap-2 mb-1">
-                      <h3 className="font-semibold">{project.title[language]}</h3>
+                      <h3 className="font-bold">{project.title[language]}</h3>
                       {project.githubUrl && (
                         <a
                           href={project.githubUrl}
                           target="_blank"
                           rel="noopener noreferrer"
                           aria-label={t.projects.githubLabel.replace("{name}", project.title[language])}
-                          className="text-muted-foreground hover:text-primary transition-colors print:hidden"
+                          className="-m-1.5 p-1.5 text-muted-foreground hover:text-primary transition-colors print:hidden"
                         >
                           <Github className="w-3.5 h-3.5" aria-hidden="true" />
                         </a>
@@ -348,7 +351,7 @@ const Resume = () => {
                           target="_blank"
                           rel="noopener noreferrer"
                           aria-label={t.projects.liveLabel.replace("{name}", project.title[language])}
-                          className="text-muted-foreground hover:text-primary transition-colors print:hidden"
+                          className="-m-1.5 p-1.5 text-muted-foreground hover:text-primary transition-colors print:hidden"
                         >
                           <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
                         </a>

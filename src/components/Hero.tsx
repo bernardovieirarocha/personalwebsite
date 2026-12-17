@@ -75,7 +75,7 @@ const Hero = () => {
 
           <img
             src={personalInfo.avatarUrl}
-            alt={`Foto de ${personalInfo.name}`}
+            alt={t.hero.photoAlt.replace("{name}", personalInfo.name)}
             width={400}
             height={400}
             decoding="async"

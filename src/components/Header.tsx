@@ -108,8 +108,15 @@ const Header = () => {
             : "border-b border-transparent bg-transparent"
         }`}
       >
+        {/* Pula os oito pontos de tabulação do topo. Só aparece no foco. */}
+        <a
+          href="#content"
+          className="sr-only focus:not-sr-only focus:absolute focus:left-6 focus:top-6 focus:z-50 focus:rounded-md focus:bg-background focus:px-4 focus:py-2 focus:text-sm focus:text-foreground"
+        >
+          {t.nav.skipToContent}
+        </a>
         <nav className="container flex h-20 items-center justify-between px-6">
-          <a href="#" aria-label={t.nav.about}>
+          <a href="#" aria-label={t.nav.home}>
             <img
               src="/bernardologo.webp"
               alt=""

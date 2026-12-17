@@ -11,6 +11,8 @@ export const pt = {
     closeMenu: "Fechar menu",
     menu: "Menu",
     resumeSite: "Currículo",
+    home: "Início",
+    skipToContent: "Pular para o conteúdo",
   },
 
   // Hero Section
@@ -20,6 +22,7 @@ export const pt = {
       "Trabalho com backend, dados e infraestrutura. Meu projeto mais completo é a plataforma de sócios da Fórmula CEFAST, em produção desde fevereiro de 2026.",
     viewProjects: "Ver projetos",
     contactMe: "Contato",
+    photoAlt: "Foto de {name}",
   },
 
   // About Section
@@ -68,7 +71,7 @@ export const pt = {
     details: "Detalhes",
     showMore: "Ver os outros {n} projetos",
     githubLabel: "{name} no GitHub",
-    liveLabel: "Site de {name}",
+    liveLabel: "Abrir {name}",
   },
 
   // Contact Section

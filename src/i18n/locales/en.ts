@@ -13,6 +13,8 @@ export const en: TranslationKeys = {
         closeMenu: "Close menu",
         menu: "Menu",
         resumeSite: "Resume",
+        home: "Home",
+        skipToContent: "Skip to content",
     },
 
     // Hero Section
@@ -22,6 +24,7 @@ export const en: TranslationKeys = {
             "I work on backend, data and infrastructure. My most complete project is the Formula CEFAST membership platform, in production since February 2026.",
         viewProjects: "View projects",
         contactMe: "Contact",
+        photoAlt: "Photo of {name}",
     },
 
     // About Section
@@ -66,7 +69,7 @@ export const en: TranslationKeys = {
         details: "Details",
         showMore: "Show the other {n} projects",
         githubLabel: "{name} on GitHub",
-        liveLabel: "{name} website",
+        liveLabel: "Open {name}",
     },
 
 

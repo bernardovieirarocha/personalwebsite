@@ -2,6 +2,9 @@
 // PERSONAL INFORMATION
 // ============================================
 
+/** Mês da última revisão do currículo (aaaa-mm). Atualize ao mexer no conteúdo. */
+export const resumeUpdatedAt = "2026-12";
+
 export const personalInfo = {
     name: "Bernardo Rocha",
     fullName: "Bernardo Vieira Rocha",
@@ -147,7 +150,7 @@ export const workExperience: WorkExperience[] = [
         location: "Presencial",
         startDate: "fev/2026",
         endDate: "out/2026",
-        technologies: ["Docker", "Nginx", "Linux", "VPS", "PostgreSQL", "Git", "Arquitetura"],
+        technologies: ["Docker", "Nginx", "Linux", "VPS", "PostgreSQL", "Git"],
         logo: "/cefast.svg",
     },
     {
@@ -175,7 +178,7 @@ export const workExperience: WorkExperience[] = [
         location: "Presencial",
         startDate: "nov/2024",
         endDate: "mar/2026",
-        technologies: ["Altium Designer", "PCB Design", "CAN", "Sistemas Embarcados"],
+        technologies: ["Altium Designer", "PCB Design", "CAN"],
         logo: "/cefast.svg",
     },
     {
@@ -191,7 +194,7 @@ export const workExperience: WorkExperience[] = [
         location: "Presencial",
         startDate: "ago/2024",
         endDate: "nov/2024",
-        technologies: ["C", "Algoritmos", "Estruturas de Dados"],
+        technologies: ["C"],
         logo: "/pucminas.png",
     },
 ];
@@ -276,6 +279,11 @@ export type Education = {
         pt: string;
         en: string;
     };
+    /** Situação curta para a home, quando o curso não seguiu até o fim. */
+    status?: {
+        pt: string;
+        en: string;
+    };
     startDate: string;
     endDate: string;
     logo?: string;
@@ -309,6 +317,7 @@ export const education: Education[] = [
             pt: "Cursei até 2026, com foco em algoritmos, estruturas de dados e teoria da computação. Não concluí: segui só com a Engenharia de Computação na UFCIMG.",
             en: "I studied here until 2026, focused on algorithms, data structures and theory of computation. I did not finish it: I continued with Computer Engineering at UFCIMG alone.",
         },
+        status: { pt: "não concluído", en: "not completed" },
         startDate: "2024",
         endDate: "2026",
         logo: "/pucminas.png",

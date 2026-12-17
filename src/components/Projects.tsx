@@ -36,7 +36,7 @@ const ProjectText = ({
     <div className={className}>
       <p className="max-w-[62ch] text-sm text-muted-foreground">{project.summary[language]}</p>
       <details className="mt-2">
-        <summary className="cursor-pointer font-mono text-xs text-primary hover:text-foreground">
+        <summary className="-my-2 cursor-pointer py-2 font-mono text-xs text-primary hover:text-foreground">
           {detailsLabel}
           {/* Nove "Detalhes" iguais não dizem nada a quem ouve a página. */}
           <span className="sr-only">: {project.title[language]}</span>
@@ -122,7 +122,7 @@ const ProjectLinks = ({ project }: { project: Project }) => {
           target="_blank"
           rel="noopener noreferrer"
           aria-label={t.projects.githubLabel.replace("{name}", name)}
-          className="grid h-9 w-9 place-items-center rounded-md text-muted-foreground transition-colors duration-fast hover:text-primary"
+          className="grid h-11 w-11 place-items-center rounded-md text-muted-foreground transition-colors duration-fast hover:text-primary"
         >
           <Github className="h-4 w-4" aria-hidden="true" />
         </a>
@@ -133,7 +133,7 @@ const ProjectLinks = ({ project }: { project: Project }) => {
           target="_blank"
           rel="noopener noreferrer"
           aria-label={t.projects.liveLabel.replace("{name}", name)}
-          className="grid h-9 w-9 place-items-center rounded-md text-muted-foreground transition-colors duration-fast hover:text-primary"
+          className="grid h-11 w-11 place-items-center rounded-md text-muted-foreground transition-colors duration-fast hover:text-primary"
         >
           <ExternalLink className="h-4 w-4" aria-hidden="true" />
         </a>

@@ -23,7 +23,7 @@ const Index = () => {
       />
       <div className="min-h-screen bg-background">
         <Header />
-        <main>
+        <main id="content" tabIndex={-1} className="outline-none">
           <Hero />
           <About />
           <Experience />

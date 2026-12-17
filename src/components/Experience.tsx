@@ -99,7 +99,7 @@ const Experience = () => {
             })}
           </ol>
 
-          <h3 className="mb-5 mt-14 font-mono text-xs font-medium text-foreground">
+          <h3 className="mb-5 mt-14 font-mono text-base font-medium text-foreground">
             {t.experience.educationTitle}
           </h3>
 
@@ -111,15 +111,18 @@ const Experience = () => {
                   <div className="flex items-baseline justify-between gap-3">
                     <h4 className="text-sm font-medium text-foreground">{item.degree[language]}</h4>
                     <span className="shrink-0 font-mono text-xs text-muted-foreground">
-                      {`${formatDate(item.startDate, language)}–${formatDate(item.endDate, language)}`}
+                      {formatPeriod(item.startDate, item.endDate, language)}
                     </span>
                   </div>
-                  <p className="mt-1 text-sm text-muted-foreground">{item.institution[language]}</p>
+                  <p className="mt-1 text-sm text-muted-foreground">
+                    {item.institution[language]}
+                    {item.status && <span className="text-foreground">, {item.status[language]}</span>}
+                  </p>
                 </li>
               ))}
           </ol>
 
-          <h3 id="skills" className="mb-3 mt-14 scroll-mt-24 font-mono text-xs font-medium text-foreground">
+          <h3 id="skills" className="mb-3 mt-14 scroll-mt-24 font-mono text-base font-medium text-foreground">
             {t.skills.title}
           </h3>
           <p className="max-w-[62ch] text-sm text-muted-foreground">{allSkills.map((item) => item.replace(/ /g, "\u00a0")).join(" · ")}</p>
