@@ -3,7 +3,7 @@ export const pt = {
   nav: {
     about: "Sobre",
     experience: "Experiência",
-    skills: "Skills",
+    skills: "Tecnologias",
     projects: "Projetos",
     contact: "Contato",
     language: "Idioma",
@@ -11,15 +11,18 @@ export const pt = {
     closeMenu: "Fechar menu",
     menu: "Menu",
     resumeSite: "Currículo",
+    home: "Início",
+    skipToContent: "Pular para o conteúdo",
   },
 
   // Hero Section
   hero: {
-    role: "Engenharia de Computação no CEFET-MG",
+    role: "Engenharia de Computação na UFCIMG",
     summary:
-      "Projetei a eletrônica embarcada da equipe Fórmula CEFAST e depois respondi pela área de TI dela.",
+      "Trabalho com backend, dados e infraestrutura. Meu projeto mais completo é a plataforma de sócios da Fórmula CEFAST, em produção desde fevereiro de 2026.",
     viewProjects: "Ver projetos",
     contactMe: "Contato",
+    photoAlt: "Foto de {name}",
   },
 
   // About Section
@@ -29,10 +32,10 @@ export const pt = {
     // contam, com data. Aqui vai a única coisa que elas não conseguem
     // dizer (como você trabalha) e a prova disso num artefato seu.
     paragraphs: {
-      p1: "Gosto de trabalhar dos dois lados: hardware e software. Na Fórmula CEFAST isso é literal. Desenhei placas em Altium para o carro e depois respondi pelos servidores, pelo fórum e pela plataforma de sócios da equipe.",
+      p1: "Comecei desenhando placas em Altium e migrei para o software. O que me interessa hoje é o caminho inteiro de um sistema: o modelo de dados, o serviço que o expõe, o container onde ele roda e o deploy.",
       // TODO(bernardo): regra 5, uma frase sobre algo que ainda não está
       // resolvido faz mais por este parágrafo que qualquer adjetivo.
-      p2: "Na prática a semana alterna entre coisas bem diferentes: layout de PCB, barramento CAN e firmware de um lado; container, proxy reverso, banco e deploy do outro. O que me interessa é a fronteira entre os dois, quando um problema de firmware vira problema de infraestrutura.",
+      p2: "Do hardware ficou um hábito: testar antes de confiar. Prefiro entregar um sistema menor e bem testado a uma funcionalidade que ninguém conferiu, e trato teste automatizado e deploy reproduzível como parte do trabalho, não como etapa final.",
       // TODO(bernardo): a linha humana, e só você tem essa. O modelo é o
       // Mitchell Hashimoto: não "sou apaixonado por aviação", mas "tenho
       // licença de piloto privado com habilitação por instrumentos".
@@ -54,10 +57,10 @@ export const pt = {
     title: "Tecnologias",
     categories: {
       languages: "Linguagens",
-      backend: "Backend & APIs",
-      embedded: "Embedded & Hardware",
-      devops: "DevOps & Infra",
-      frontend: "Frontend & Web",
+      backend: "Backend e APIs",
+      embedded: "Embarcados e hardware",
+      devops: "DevOps e infraestrutura",
+      frontend: "Frontend e web",
     },
   },
 
@@ -65,21 +68,25 @@ export const pt = {
   projects: {
     title: "Projetos",
     otherProjects: "Outros Projetos",
+    details: "Detalhes",
+    showMore: "Ver os outros {n} projetos",
+    githubLabel: "{name} no GitHub",
+    liveLabel: "Abrir {name}",
   },
 
   // Contact Section
   contact: {
     title: "Contato",
     description:
-      "Aberto a conversas sobre sistemas embarcados, infraestrutura e criptografia, e a oportunidades de estágio e pesquisa. O e-mail é o caminho mais direto.",
-    emailLabel: "E-mail",
+      "Aberto a conversas sobre backend, dados, infraestrutura e criptografia, e a oportunidades de estágio e pesquisa. O LinkedIn é o caminho mais direto.",
     githubLabel: "GitHub",
     linkedinLabel: "LinkedIn",
+    linkedinHandle: "bernardovrocha",
     // Contact.tsx já pedia esta chave; ela nunca existiu em nenhum
     // idioma, então o card de localização renderizava sem rótulo.
     locationLabel: "Localização",
     location: "Belo Horizonte, MG, Brasil",
-    sendMessage: "Mandar um e-mail",
+    sendMessage: "Falar no LinkedIn",
   },
 
   // Footer
@@ -91,14 +98,14 @@ export const pt = {
   seo: {
     home: {
       title:
-        "Bernardo Rocha | Sistemas embarcados e infraestrutura",
+        "Bernardo Rocha | Dados, backend e infraestrutura",
       description:
-        "Estudante de Engenharia de Computação no CEFET-MG. Eletrônica embarcada, telemetria e infraestrutura na Fórmula CEFAST.",
+        "Estudante de Engenharia de Computação na UFCIMG, antigo CEFET-MG. Backend, dados e infraestrutura, da plataforma de sócios aos servidores da Fórmula CEFAST.",
     },
     resume: {
       title: "Currículo | Bernardo Rocha",
       description:
-        "Formação, experiência, pesquisa e projetos de Bernardo Vieira Rocha, Engenharia de Computação no CEFET-MG.",
+        "Formação, experiência, pesquisa e projetos de Bernardo Vieira Rocha, Engenharia de Computação na UFCIMG.",
     },
     notFound: {
       title: "Página não encontrada | Bernardo Rocha",
@@ -117,23 +124,23 @@ export const pt = {
   resume: {
     downloadPdf: "Salvar em PDF",
     backHome: "Voltar",
-    role: "Engenharia de Computação (CEFET-MG)",
+    role: "Engenharia de Computação (UFCIMG)",
     summary:
-      "Curso Engenharia de Computação no CEFET-MG. Na equipe Fórmula CEFAST SAE, projetei módulos eletrônicos em Altium Designer e depois fui Head de TI, respondendo pela stack, pela infraestrutura e pelas pessoas da área.",
+      "Curso Engenharia de Computação na UFCIMG, antigo CEFET-MG, e trabalho com backend, dados e infraestrutura. Na equipe Fórmula CEFAST SAE criei e liderei a área de TI, respondendo pela stack, pela infraestrutura e pelas pessoas da área, depois de começar como projetista eletrônico em Altium Designer. Também faço iniciação científica em verificação de hardware, com testbenches automatizados para os módulos Verilog HDL do núcleo do NES na plataforma MiSTer FPGA.",
     sections: {
       experience: "Experiência",
       education: "Formação",
-      research: "Pesquisa e Apresentações",
+      research: "Trabalhos Apresentados",
       skills: "Habilidades Técnicas",
       projects: "Projetos",
       certifications: "Certificações",
     },
     skillCategories: {
       languages: "Linguagens",
-      backend: "Backend & APIs",
-      embedded: "Embedded & Hardware",
-      devops: "DevOps & Infra",
-      frontend: "Frontend & Web",
+      backend: "Backend e APIs",
+      embedded: "Embarcados e hardware",
+      devops: "DevOps e infraestrutura",
+      frontend: "Frontend e web",
     },
     advisors: "Orientação",
     updatedIn: "Atualizado em",

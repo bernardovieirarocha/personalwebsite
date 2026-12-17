@@ -6,9 +6,10 @@ HTML estático.
 **No ar:** [bernardorocha.com](https://bernardorocha.com) · currículo em
 [/resume](https://bernardorocha.com/resume)
 
-Sou Bernardo Vieira Rocha, estudante de Engenharia de Computação no CEFET-MG. Na equipe
-Fórmula CEFAST projetei módulos eletrônicos em Altium Designer e depois respondi pela área
-de TI, pela infraestrutura e pela plataforma de sócios.
+Sou Bernardo Vieira Rocha, estudante de Engenharia de Computação na UFCIMG (antigo CEFET-MG) e
+trabalho com backend, dados e infraestrutura. Na equipe Fórmula CEFAST comecei projetando
+módulos eletrônicos em Altium Designer e depois respondi pela área de TI, pela infraestrutura
+e pela plataforma de sócios.
 
 Este repositório é a única fonte da verdade do site. O antigo repo `cv` foi arquivado.
 

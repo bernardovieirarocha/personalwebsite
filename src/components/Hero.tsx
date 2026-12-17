@@ -1,11 +1,12 @@
+import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { Github, Linkedin, Mail } from "lucide-react";
+import { Github, Linkedin } from "lucide-react";
 import { useTranslation } from "@/i18n";
 import { personalInfo, socialLinks } from "@/data/content";
 import CircuitTraces from "./CircuitTraces";
 
 const Hero = () => {
-  const { t } = useTranslation();
+  const { t, localePath } = useTranslation();
 
   return (
     // pt-32: o header é fixo com 5rem de altura; sem isso o avatar encosta
@@ -47,7 +48,6 @@ const Hero = () => {
               {[
                 { href: socialLinks.github, label: t.contact.githubLabel, Icon: Github },
                 { href: socialLinks.linkedin, label: t.contact.linkedinLabel, Icon: Linkedin },
-                { href: `mailto:${personalInfo.email}`, label: t.contact.emailLabel, Icon: Mail },
               ].map(({ href, label, Icon }) => (
                 <a
                   key={label}
@@ -61,12 +61,20 @@ const Hero = () => {
                   <Icon className="h-5 w-5" aria-hidden="true" />
                 </a>
               ))}
+              {/* O currículo a um clique, sem abrir o menu: é o que o
+                  recrutador procura primeiro. */}
+              <Link
+                to={localePath("/resume")}
+                className="ml-1 inline-flex h-11 items-center rounded-md border border-border px-4 font-mono text-xs text-muted-foreground transition-colors duration-fast hover:border-border-strong hover:text-primary"
+              >
+                {t.nav.resumeSite}
+              </Link>
             </div>
           </div>
 
           <img
             src={personalInfo.avatarUrl}
-            alt={`Foto de ${personalInfo.name}`}
+            alt={t.hero.photoAlt.replace("{name}", personalInfo.name)}
             width={400}
             height={400}
             decoding="async"

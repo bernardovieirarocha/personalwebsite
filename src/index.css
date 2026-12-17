@@ -161,7 +161,7 @@
     /* Ritmo de seção. Antes era py-32 em todas: repetição, não ritmo.
        --section-y abre um bloco novo; --section-y-tight continua o
        bloco anterior (Skills continua Experiência: ambos são credencial). */
-    --section-y: clamp(4.5rem, 3rem + 7vw, 7.5rem);
+    --section-y: clamp(3.5rem, 2rem + 7vw, 7.5rem);
     --section-y-tight: clamp(2.5rem, 1.5rem + 4vw, 4rem);
 
     /* --- Movimento --------------------------------------------------
@@ -176,6 +176,13 @@
 @layer base {
   * {
     @apply border-border;
+  }
+
+  /* Evita a última palavra sozinha numa linha nos textos corridos. */
+  p,
+  li,
+  figcaption {
+    text-wrap: pretty;
   }
 
   html {
@@ -363,7 +370,7 @@
   }
 
   /* A URL não aparece no papel, então o azul sublinhado não informa
-     nada: o texto do link já é o e-mail e o usuário de cada perfil. */
+     nada: o texto do link já é o usuário de cada perfil. */
   a {
     color: inherit;
     text-decoration: none;

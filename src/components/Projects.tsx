@@ -16,14 +16,54 @@ import SectionHeading from "./SectionHeading";
  * O tier de baixo ("Outros projetos") continua sendo lista sem caixa, de
  * propósito. É o contraste entre os dois que faz a hierarquia aparecer.
  */
-const FeaturedProject = ({ project, language }: { project: Project; language: "pt" | "en" }) => (
+/**
+ * Texto do card: o resumo curto, e a descrição completa atrás de "Detalhes".
+ * Nada some do site, só deixa de estar aberto de saída. `<details>` é nativo:
+ * abre com teclado e leitor de tela sem JavaScript.
+ */
+const ProjectText = ({
+  project,
+  language,
+  detailsLabel,
+  className,
+}: {
+  project: Project;
+  language: "pt" | "en";
+  detailsLabel: string;
+  className: string;
+}) =>
+  project.summary ? (
+    <div className={className}>
+      <p className="max-w-[62ch] text-sm text-muted-foreground">{project.summary[language]}</p>
+      <details className="mt-2">
+        <summary className="-my-2 cursor-pointer py-2 font-mono text-xs text-primary hover:text-foreground">
+          {detailsLabel}
+          {/* Nove "Detalhes" iguais não dizem nada a quem ouve a página. */}
+          <span className="sr-only">: {project.title[language]}</span>
+        </summary>
+        <p className="mt-2 max-w-[62ch] text-sm text-muted-foreground">{project.description[language]}</p>
+      </details>
+    </div>
+  ) : (
+    <p className={`${className} max-w-[62ch] text-sm text-muted-foreground`}>{project.description[language]}</p>
+  );
+
+const FeaturedProject = ({
+  project,
+  language,
+  detailsLabel,
+}: {
+  project: Project;
+  language: "pt" | "en";
+  detailsLabel: string;
+}) => (
   <article className="rounded-lg border border-border bg-surface p-6 transition-colors duration-fast hover:border-border-strong sm:p-8">
     <div className="flex items-start justify-between gap-4">
-      <h3 className="text-lead font-bold text-foreground">{project.title}</h3>
+      <h3 className="text-lead font-bold text-foreground [text-wrap:balance]">{project.title[language]}</h3>
       <ProjectLinks project={project} />
     </div>
 
-    <p className="mt-3 max-w-[68ch] text-sm text-muted-foreground">{project.description[language]}</p>
+    <ProjectText project={project} language={language} detailsLabel={detailsLabel} className="mt-3" />
 
     {/* Sem borda nos chips: sobre um painel que já tem borda, cada pílula
         contornada vira mais um retângulo competindo. Só o degrau de superfície. */}
@@ -61,7 +101,7 @@ const FeaturedProject = ({ project, language }: { project: Project; language: "p
               />
             </div>
             {/* Mono porque é rótulo de figura, não prosa. */}
-            <figcaption className="mt-2 font-mono text-xs text-muted-foreground">
+            <figcaption className="mt-2 font-mono text-xs text-muted-foreground [text-wrap:pretty]">
               {image.caption[language]}
             </figcaption>
           </figure>
@@ -71,31 +111,77 @@ const FeaturedProject = ({ project, language }: { project: Project; language: "p
   </article>
 );
 
-const ProjectLinks = ({ project }: { project: Project }) => (
-  <div className="flex shrink-0 items-center gap-1">
-    {project.githubUrl && (
-      <a
-        href={project.githubUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label={`${project.title} no GitHub`}
-        className="grid h-9 w-9 place-items-center rounded-md text-muted-foreground transition-colors duration-fast hover:text-primary"
-      >
-        <Github className="h-4 w-4" aria-hidden="true" />
-      </a>
+const ProjectLinks = ({ project }: { project: Project }) => {
+  const { t, language } = useTranslation();
+  const name = project.title[language];
+  return (
+    <div className="flex shrink-0 items-center gap-1">
+      {project.githubUrl && (
+        <a
+          href={project.githubUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={t.projects.githubLabel.replace("{name}", name)}
+          className="grid h-11 w-11 place-items-center rounded-md text-muted-foreground transition-colors duration-fast hover:text-primary"
+        >
+          <Github className="h-4 w-4" aria-hidden="true" />
+        </a>
+      )}
+      {project.liveUrl && (
+        <a
+          href={project.liveUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={t.projects.liveLabel.replace("{name}", name)}
+          className="grid h-11 w-11 place-items-center rounded-md text-muted-foreground transition-colors duration-fast hover:text-primary"
+        >
+          <ExternalLink className="h-4 w-4" aria-hidden="true" />
+        </a>
+      )}
+    </div>
+  );
+};
+
+
+/** Card de "Outros projetos". */
+const OtherProject = ({
+  project,
+  language,
+  detailsLabel,
+}: {
+  project: Project;
+  language: "pt" | "en";
+  detailsLabel: string;
+}) => (
+  <li className="rounded-lg border border-border p-5 transition-colors duration-fast hover:border-border-strong">
+    <div className="flex items-start justify-between gap-3">
+      <h4 className="text-sm font-bold text-foreground [text-wrap:balance]">{project.title[language]}</h4>
+      <ProjectLinks project={project} />
+    </div>
+    <ProjectText project={project} language={language} detailsLabel={detailsLabel} className="mt-2" />
+    {/* A primeira captura, pequena e sem corte: os projetos que
+        saíram dos destaques continuam mostrando o que são. */}
+    {project.images?.[0] && (
+      <div className="mt-4 flex h-40 items-center justify-center overflow-hidden rounded-md border border-border bg-background">
+        <img
+          src={project.images[0].src}
+          alt={project.images[0].caption[language]}
+          width={project.images[0].width}
+          height={project.images[0].height}
+          loading="lazy"
+          decoding="async"
+          className="h-full w-full object-contain"
+        />
+      </div>
     )}
-    {project.liveUrl && (
-      <a
-        href={project.liveUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label={`${project.title}, site`}
-        className="grid h-9 w-9 place-items-center rounded-md text-muted-foreground transition-colors duration-fast hover:text-primary"
-      >
-        <ExternalLink className="h-4 w-4" aria-hidden="true" />
-      </a>
-    )}
-  </div>
+    <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-1">
+      {project.techStack.map((tech) => (
+        <li key={tech} className="font-mono text-xs text-muted-foreground">
+          {tech}
+        </li>
+      ))}
+    </ul>
+  </li>
 );
 
 const Projects = () => {
@@ -103,6 +189,8 @@ const Projects = () => {
 
   const featured = projects.filter((project) => project.featured);
   const others = projects.filter((project) => !project.featured);
+  const othersFirst = others.slice(0, 4);
+  const othersRest = others.slice(4);
 
   return (
     <section id="projects" className="py-section">
@@ -114,7 +202,7 @@ const Projects = () => {
               seguinte, e o vão grande era para compensar a ausência dela. */}
           <div className="space-y-6">
             {featured.map((project) => (
-              <FeaturedProject key={project.title} project={project} language={language} />
+              <FeaturedProject key={project.title[language]} project={project} language={language} detailsLabel={t.projects.details} />
             ))}
           </div>
 
@@ -137,28 +225,25 @@ const Projects = () => {
             caixas idênticas. Cada uma termina onde o texto dela termina.
           */}
           <ul className="grid gap-4 sm:grid-cols-2">
-            {others.map((project) => (
-              <li
-                key={project.title}
-                className="rounded-lg border border-border p-5 transition-colors duration-fast hover:border-border-strong"
-              >
-                <div className="flex items-start justify-between gap-3">
-                  <h4 className="text-sm font-bold text-foreground">{project.title}</h4>
-                  <ProjectLinks project={project} />
-                </div>
-                <p className="mt-2 text-sm text-muted-foreground">
-                  {project.description[language]}
-                </p>
-                <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-1">
-                  {project.techStack.map((tech) => (
-                    <li key={tech} className="font-mono text-xs text-muted-foreground">
-                      {tech}
-                    </li>
-                  ))}
-                </ul>
-              </li>
+            {othersFirst.map((project) => (
+              <OtherProject key={project.title[language]} project={project} language={language} detailsLabel={t.projects.details} />
             ))}
           </ul>
+
+          {/* Os demais ficam no site, recolhidos: dez cards abertos davam
+              ~3.000 px no celular antes do Contato. */}
+          {othersRest.length > 0 && (
+            <details className="group mt-4">
+              <summary className="inline-flex cursor-pointer items-center rounded-md border border-border px-4 py-2 font-mono text-xs text-foreground transition-colors duration-fast hover:border-border-strong group-open:mb-4">
+                {t.projects.showMore.replace("{n}", String(othersRest.length))}
+              </summary>
+              <ul className="grid gap-4 sm:grid-cols-2">
+                {othersRest.map((project) => (
+                  <OtherProject key={project.title[language]} project={project} language={language} detailsLabel={t.projects.details} />
+                ))}
+              </ul>
+            </details>
+          )}
         </Reveal>
       </div>
     </section>

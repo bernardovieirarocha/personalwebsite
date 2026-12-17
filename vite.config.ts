@@ -29,6 +29,6 @@ export default defineConfig(() => ({
     // pré-renderizada. "defer" mantém a ordem do documento.
     script: "defer",
     formatting: "minify",
-    includedRoutes: () => ["/", "/resume", "/404"],
+    includedRoutes: () => ["/", "/resume", "/en", "/en/resume", "/404"],
   },
 }));

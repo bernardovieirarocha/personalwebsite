@@ -13,21 +13,28 @@ servindo o site antigo; o 301 para `bernardorocha.com` falta ser configurado na 
 
 ## Quem é o dono do site (fatos verificados: use estes, não invente outros)
 
-- Cursa **Engenharia de Computação no CEFET-MG**, 2024 a **jul/2029**, campus BH. O mês da
+- Cursa **Engenharia de Computação na UFCIMG**, 2024 a **jul/2029**, campus BH. O CEFET-MG virou
+  UFCIMG em 25/09/2026: o site usa UFCIMG, e "antigo CEFET-MG" onde ajuda a reconhecer.
+  Eventos e documentos que registraram CEFET-MG (ex.: o seminário) mantêm o nome registrado. O mês da
   colação importa: é o que decide elegibilidade em programa de estágio com janela de formatura.
-- **Parou Ciência da Computação na PUC Minas** (2024 a 2025) e não concluiu. **Não é mais
+- **Parou Ciência da Computação na PUC Minas** (2024 a 2026) e não concluiu. **Não é mais
   dupla graduação**, e isso já esteve escrito errado no site inteiro: não reintroduzir.
 - **Fórmula CEFAST (SAE)**: Projetista Eletrônico (Altium Designer / PCB) de nov/2024 a
-  mar/2026, e **Head de TI** de fev/2026 a set/2026. Atua tanto na eletrônica embarcada e
+  mar/2026, e **Head de TI** de fev/2026 a out/2026. Atua tanto na eletrônica embarcada e
   telemetria quanto no lado de software/infra da equipe.
 - **Datas sempre em mês/ano, nunca em notação de semestre.** O `2024.2` que existia aqui foi
   convertido para "ago/2024" quando o certo era nov/2024, e o erro foi para um currículo.
   Na dúvida sobre um mês, perguntar: não deduzir pelo calendário letivo.
 - **Monitor de AEDS I na PUC Minas**, ago/2024 a nov/2024.
+- **Monitor de AOC I e Laboratório de AOC I no CEFET-MG** (Monitoria DECOM 2026/2), set/2026 a
+  dez/2026, híbrida, orientação da Prof.ª Poliana Corrêa. Fez o Datapath Vivo (repo `datapathMonitoria`,
+  datapath-vivo.vercel.app) para a disciplina teórica. Publicada em `workExperience`.
 - **Plano de Trabalho de Extensão (AEX PJ085-2026)** na Fórmula CEFAST: 600 h, 05/2026–12/2026.
 - **Não tem estágio.** Não inventar um, nem "experiência freelance", nem preencher lacuna na
   timeline. Não está buscando estágio imediatamente; está construindo base para isso.
-- Perfil-alvo: **híbrido hardware + software**, com braço de **pesquisa**.
+- Perfil-alvo (dez/2026): **software**, em backend, dados e infraestrutura. O dono decidiu pivotar
+  a carreira para software: o hardware fica como histórico (Projetista, IC), nunca como vitrine
+  no hero, no Sobre, nos títulos de SEO ou na imagem de compartilhamento.
 - **Iniciação Científica desde set/2026**, orientação do Prof. Jeferson Figueiredo Chaves:
   verificação e refatoração de módulos Verilog HDL do núcleo do NES na plataforma MiSTer FPGA,
   com testbenches automatizados, Quartus e ferramentas Cadence. Aprovada e confirmada pelo dono
@@ -37,7 +44,7 @@ servindo o site antigo; o 301 para `bernardorocha.com` falta ser configurado na 
   cronograma da proposta indo até ago/2027.
 
 Projetos reais que devem aparecer (repos e contexto existem):
-Plataforma de Sócios da Fórmula CEFAST · migração phpBB→NodeBB (Docker/VPS) · firmware de ESP32
+Plataforma de Sócios da Fórmula CEFAST · Datapath Vivo (monitoria de AOC I) · migração phpBB→NodeBB (Docker/VPS) · firmware de ESP32
 que faz interface com a ECU MegaSquirt e com o datalogger MAQ, mais relay hospedado em VPS que
 permite tuning remoto e deixa computadores autorizados acompanharem os dados do carro em tempo
 real · datalogger MAQ, PDM com CAN, modem LTE Cat-M1 BG95-M3 · homelab Proxmox/ZFS (docs em
@@ -71,7 +78,8 @@ e artigo de RSA-OAEP. Não reintroduzir.
    é conteúdo melhor que silêncio.
 6. **PT e EN sempre juntos.** Nenhum PR pode adicionar uma chave em um idioma só.
    O site é bilíngue completo: meio-traduzido é pior que monolíngue.
-7. **Sem dado pessoal sensível no bundle.** Sem telefone, sem endereço. E-mail é o único canal.
+7. **Sem dado pessoal sensível no bundle.** Sem telefone, sem endereço e sem e-mail (decisão do
+   dono, dez/2026). O contato é pelo LinkedIn; GitHub e LinkedIn são os únicos canais públicos.
 8. **Nenhuma chave de API com prefixo `VITE_`.** Tudo com `VITE_` vai para o JavaScript público.
    Chamada autenticada → Netlify Function em `netlify/functions/`.
 9. **Sem travessão (`—`).** Não usar em texto do site, em comentário de código, em README
@@ -86,6 +94,11 @@ e artigo de RSA-OAEP. Não reintroduzir.
 - `src/content/*` é validado por schema **Zod**: o build falha se um campo obrigatório faltar.
 - i18n é **tipado**. Não reintroduzir o padrão de chave plana em string (`t('nav.about')`) do
   repo `cv` antigo; ele falha silenciosamente.
+- **O idioma vem da URL.** PT na raiz, EN em `/en` (`/en`, `/en/resume`), cada um com HTML
+  pré-renderizado. Link interno usa `localePath("/rota")` de `useTranslation()`, nunca caminho
+  fixo. Rota nova entra em `routes.tsx`, `SSG_ROUTES` e `includedRoutes` nos dois idiomas.
+  A escolha automática pelo browser é redirect da Netlify (`netlify.toml`), com o cookie
+  `nf_lang` guardando a escolha explícita.
 - Um único `src/lib/utils.ts`. Não recriar `src/libs/`.
 - Componentes de `src/components/ui/` são shadcn: não editar à mão; regenerar quando preciso.
 - Toda animação respeita `prefers-reduced-motion`.

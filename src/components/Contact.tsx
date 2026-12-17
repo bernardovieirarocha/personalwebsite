@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Reveal } from "@/hooks/useScrollAnimation";
 import { useTranslation } from "@/i18n";
-import { personalInfo } from "@/data/content";
+import { socialLinks } from "@/data/content";
 import SectionHeading from "./SectionHeading";
 
 const Contact = () => {
@@ -21,13 +21,15 @@ const Contact = () => {
               chave de tradução que ninguém escreveu. */}
           <dl className="mt-10 grid gap-x-10 gap-y-6 border-t border-border pt-6 sm:grid-cols-2">
             <div>
-              <dt className="font-mono text-xs text-muted-foreground">{t.contact.emailLabel}</dt>
+              <dt className="font-mono text-xs text-muted-foreground">{t.contact.linkedinLabel}</dt>
               <dd className="mt-1">
                 <a
-                  href={`mailto:${personalInfo.email}`}
+                  href={socialLinks.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="link-underline text-base text-foreground transition-colors duration-fast hover:text-primary"
                 >
-                  {personalInfo.email}
+                  {t.contact.linkedinHandle}
                 </a>
               </dd>
             </div>
@@ -41,7 +43,9 @@ const Contact = () => {
 
           <div className="mt-10">
             <Button variant="hero" size="xl" asChild>
-              <a href={`mailto:${personalInfo.email}`}>{t.contact.sendMessage}</a>
+              <a href={socialLinks.linkedin} target="_blank" rel="noopener noreferrer">
+                {t.contact.sendMessage}
+              </a>
             </Button>
           </div>
         </Reveal>
