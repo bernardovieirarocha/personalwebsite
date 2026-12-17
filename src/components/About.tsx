@@ -27,8 +27,8 @@ const About = () => {
         <Reveal className="mx-auto max-w-3xl">
           <SectionHeading title={t.about.title} />
 
-          {/* max-w-[68ch]: linha de leitura confortável. */}
-          <div className="max-w-[68ch] space-y-5">
+          {/* max-w-[62ch]: linha de leitura confortável. */}
+          <div className="max-w-[62ch] space-y-5">
             {/* A primeira frase é a tese da seção, então é a única em
                 text-lead e em foreground. O resto é o argumento. */}
             {lead && <p className="text-lead text-foreground">{lead}</p>}

@@ -1,13 +1,30 @@
 import { Reveal } from "@/hooks/useScrollAnimation";
 import { useTranslation } from "@/i18n";
-import { workExperience, education } from "@/data/content";
+import {
+  workExperience,
+  education,
+  skills,
+  groupExperience,
+  formatDate,
+  formatPeriod,
+} from "@/data/content";
 import SectionHeading from "./SectionHeading";
 
 const Experience = () => {
   const { t, language } = useTranslation();
+  const groups = groupExperience(workExperience);
 
-  const formatPeriod = (start: string, end: string | null) =>
-    end ? `${start} a ${end}` : `${t.experience.since} ${start}`;
+  // A antiga seção Tecnologias virou esta linha: as mesmas tecnologias, sem
+  // repetir em três lugares. Os projetos continuam com as suas.
+  const allSkills = Array.from(
+    new Set([
+      ...skills.languages,
+      ...skills.backend,
+      ...skills.devops,
+      ...skills.frontend,
+      ...skills.embedded,
+    ]),
+  );
 
   return (
     <section id="experience" className="py-section">
@@ -15,38 +32,71 @@ const Experience = () => {
         <Reveal className="mx-auto max-w-3xl">
           <SectionHeading title={t.experience.title} />
 
-          {/* Timeline: uma régua contínua à esquerda, marcador por item.
-              A régua aqui carrega informação (a sequência), diferente da
-              que tirei dos cabeçalhos. */}
-          <ol className="relative space-y-10 border-l border-border pl-6">
-            {workExperience.map((job, index) => (
-              <li key={`${job.company}-${job.startDate}-${index}`} className="relative">
-                <span
-                  aria-hidden="true"
-                  className="absolute -left-[1.6875rem] top-2 h-2 w-2 rounded-full bg-primary ring-4 ring-background"
-                />
+          {/* Um bloco por lugar, como no LinkedIn: logo e nome em cima, os
+              cargos daquele lugar embaixo. No celular os cargos não recuam
+              para a coluna do logo: a coluna de texto ficava com ~220 px. */}
+          <ol className="space-y-12">
+            {groups.map((group) => {
+              const groupPeriod = formatPeriod(group.startDate, group.endDate, language);
+              return (
+                <li key={`${group.company}-${group.startDate}`}>
+                  <div className="flex items-center gap-4">
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-md border border-border bg-surface-raised">
+                      {group.logo ? (
+                        <img
+                          src={group.logo}
+                          alt=""
+                          width={44}
+                          height={44}
+                          loading="lazy"
+                          className="h-full w-full object-contain"
+                        />
+                      ) : (
+                        <span aria-hidden="true" className="font-mono text-xs text-muted-foreground">
+                          {group.company.slice(0, 2)}
+                        </span>
+                      )}
+                    </div>
+                    <div className="flex min-w-0 flex-1 flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
+                      <h3 className="text-base font-bold text-foreground">{group.company}</h3>
+                      <span className="shrink-0 font-mono text-xs text-muted-foreground">{groupPeriod}</span>
+                    </div>
+                  </div>
 
-                <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
-                  <h3 className="text-base font-bold text-foreground">{job.title[language]}</h3>
-                  <span className="shrink-0 font-mono text-xs text-muted-foreground">
-                    {formatPeriod(job.startDate, job.endDate)}
-                  </span>
-                </div>
+                  <ol className="relative mt-5 space-y-7 border-l border-border pl-4 sm:ml-[3.75rem] sm:pl-5">
+                    {group.roles.map((job) => {
+                      const period = formatPeriod(job.startDate, job.endDate, language);
+                      return (
+                        <li key={`${job.startDate}-${job.title.pt}`} className="relative">
+                          <span
+                            aria-hidden="true"
+                            className="absolute -left-[1.3125rem] top-2 h-2 w-2 rounded-full bg-primary ring-4 ring-background sm:-left-[1.4375rem]"
+                          />
 
-                <p className="mt-1 text-sm text-foreground">{job.company}</p>
-                <p className="mt-3 max-w-[68ch] text-sm text-muted-foreground">
-                  {job.description[language]}
-                </p>
+                          <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
+                            <h4 className="text-sm font-medium text-foreground">{job.title[language]}</h4>
+                            {/* Só repete a data quando ela diz algo que a do lugar não diz. */}
+                            {period !== groupPeriod && (
+                              <span className="shrink-0 font-mono text-xs text-muted-foreground">{period}</span>
+                            )}
+                          </div>
 
-                <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-1">
-                  {job.technologies.map((tech) => (
-                    <li key={tech} className="font-mono text-xs text-muted-foreground">
-                      {tech}
-                    </li>
-                  ))}
-                </ul>
-              </li>
-            ))}
+                          <p className="mt-2 max-w-[62ch] text-sm text-muted-foreground">{job.summary[language]}</p>
+
+                          {job.highlights && (
+                            <ul className="mt-2 max-w-[62ch] list-disc space-y-1 pl-4 text-sm text-muted-foreground marker:text-border-strong">
+                              {job.highlights[language].map((item) => (
+                                <li key={item}>{item}</li>
+                              ))}
+                            </ul>
+                          )}
+                        </li>
+                      );
+                    })}
+                  </ol>
+                </li>
+              );
+            })}
           </ol>
 
           <h3 className="mb-5 mt-14 font-mono text-xs font-medium text-foreground">
@@ -61,13 +111,18 @@ const Experience = () => {
                   <div className="flex items-baseline justify-between gap-3">
                     <h4 className="text-sm font-medium text-foreground">{item.degree[language]}</h4>
                     <span className="shrink-0 font-mono text-xs text-muted-foreground">
-                      {`${item.startDate}–${item.endDate}`}
+                      {`${formatDate(item.startDate, language)}–${formatDate(item.endDate, language)}`}
                     </span>
                   </div>
                   <p className="mt-1 text-sm text-muted-foreground">{item.institution}</p>
                 </li>
               ))}
           </ol>
+
+          <h3 id="skills" className="mb-3 mt-14 scroll-mt-24 font-mono text-xs font-medium text-foreground">
+            {t.skills.title}
+          </h3>
+          <p className="max-w-[62ch] text-sm text-muted-foreground">{allSkills.map((item) => item.replace(/ /g, "\u00a0")).join(" · ")}</p>
         </Reveal>
       </div>
     </section>

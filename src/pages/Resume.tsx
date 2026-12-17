@@ -27,6 +27,8 @@ import {
   skills,
   socialLinks,
   workExperience,
+  groupExperience,
+  formatPeriod as formatPeriodFor,
 } from "@/data/content";
 
 /**
@@ -48,15 +50,14 @@ const Resume = () => {
     year: "numeric",
   });
 
-  const formatPeriod = (start: string, end: string | null) =>
-    end ? `${start} a ${end}` : `${language === "pt" ? "desde" : "since"} ${start}`;
+  const formatPeriod = (start: string, end: string | null) => formatPeriodFor(start, end, language);
 
   const skillGroups = [
     { title: t.resume.skillCategories.languages, items: skills.languages },
     { title: t.resume.skillCategories.backend, items: skills.backend },
-    { title: t.resume.skillCategories.embedded, items: skills.embedded },
     { title: t.resume.skillCategories.devops, items: skills.devops },
     { title: t.resume.skillCategories.frontend, items: skills.frontend },
+    { title: t.resume.skillCategories.embedded, items: skills.embedded },
   ];
 
   const featuredProjects = projects.filter((project) => project.featured);
@@ -137,7 +138,7 @@ const Resume = () => {
 
             {/* Resumo */}
             <section className="mb-10 print:mb-4">
-              <p className="text-muted-foreground leading-relaxed print:leading-snug">{t.resume.summary}</p>
+              <p className="text-muted-foreground leading-relaxed print:leading-snug max-w-[62ch] print:max-w-none">{t.resume.summary}</p>
             </section>
 
             {/* Experiência */}
@@ -146,30 +147,68 @@ const Resume = () => {
                 <Briefcase className="w-5 h-5 text-primary" aria-hidden="true" />
                 <h2 className="text-lead font-bold">{t.resume.sections.experience}</h2>
               </div>
-              <div className="space-y-6 print:space-y-4">
-                {workExperience.map((exp) => (
-                  <article
-                    key={`${exp.company}-${exp.startDate}`}
-                    className="relative pl-6 print:pl-0 border-l-2 print:border-l-0 border-border"
-                  >
-                    <div className="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-background border-2 border-primary print:hidden" />
-                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-1">
-                      <h3 className="font-semibold">{exp.title[language]}</h3>
-                      <span className="flex items-center gap-1.5 text-xs text-muted-foreground font-mono">
-                        <Calendar className="w-3 h-3" aria-hidden="true" />
-                        {formatPeriod(exp.startDate, exp.endDate)}
-                      </span>
-                    </div>
-                    <p className="text-primary text-sm mb-2">{exp.company}</p>
-                    <p className="text-sm text-muted-foreground mb-3">{exp.description[language]}</p>
-                    <div className="flex flex-wrap gap-2 print:gap-1.5">
-                      {exp.technologies.map((tech) => (
-                        <span
-                          key={tech}
-                          className="px-2 py-1 text-xs font-mono rounded bg-secondary text-muted-foreground print:border print:border-border print:px-1.5 print:py-0"
-                        >
-                          {tech}
+              {/* Agrupada por lugar, como em Experiência na home: o nome e o
+                  período do lugar em cima, os cargos dele embaixo. */}
+              <div className="space-y-8 print:space-y-4">
+                {groupExperience(workExperience).map((group) => (
+                  <article key={`${group.company}-${group.startDate}`}>
+                    <div className="flex items-center gap-3 mb-3 print:mb-1">
+                      {group.logo && (
+                        <img
+                          src={group.logo}
+                          alt=""
+                          width={28}
+                          height={28}
+                          loading="lazy"
+                          className="h-7 w-7 rounded border border-border bg-secondary object-contain print:hidden"
+                        />
+                      )}
+                      <div className="flex flex-1 flex-col sm:flex-row sm:items-center justify-between gap-1">
+                        <h3 className="font-semibold">{group.company}</h3>
+                        <span className="flex items-center gap-1.5 text-xs text-muted-foreground font-mono">
+                          <Calendar className="w-3 h-3" aria-hidden="true" />
+                          {formatPeriod(group.startDate, group.endDate)}
                         </span>
+                      </div>
+                    </div>
+                    <div className="space-y-5 print:space-y-3">
+                      {group.roles.map((exp) => (
+                        <div
+                          key={`${exp.startDate}-${exp.title.pt}`}
+                          className="relative pl-6 print:pl-0 border-l-2 print:border-l-0 border-border"
+                        >
+                          <div className="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-background border-2 border-primary print:hidden" />
+                          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-1">
+                            <h4 className="text-sm font-medium text-primary">{exp.title[language]}</h4>
+                            {formatPeriod(exp.startDate, exp.endDate) !==
+                              formatPeriod(group.startDate, group.endDate) && (
+                              <span className="text-xs text-muted-foreground font-mono">
+                                {formatPeriod(exp.startDate, exp.endDate)}
+                              </span>
+                            )}
+                          </div>
+                          <p className="text-sm text-muted-foreground max-w-[62ch] print:max-w-none">
+                            {exp.summary[language]}
+                          </p>
+                          {exp.highlights && (
+                            <ul className="mt-1 list-disc pl-4 text-sm text-muted-foreground max-w-[62ch] print:max-w-none">
+                              {exp.highlights[language].map((item) => (
+                                <li key={item}>{item}</li>
+                              ))}
+                            </ul>
+                          )}
+                          <div className="mb-3" />
+                          <div className="flex flex-wrap gap-2 print:gap-1.5">
+                            {exp.technologies.map((tech) => (
+                              <span
+                                key={tech}
+                                className="px-2 py-1 text-xs font-mono rounded bg-secondary text-muted-foreground print:border print:border-border print:px-1.5 print:py-0"
+                              >
+                                {tech}
+                              </span>
+                            ))}
+                          </div>
+                        </div>
                       ))}
                     </div>
                   </article>
@@ -194,12 +233,12 @@ const Resume = () => {
                       <h3 className="font-semibold">{edu.degree[language]}</h3>
                       <span className="flex items-center gap-1.5 text-xs text-muted-foreground font-mono">
                         <Calendar className="w-3 h-3" aria-hidden="true" />
-                        {`${edu.startDate} a ${edu.endDate}`}
+                        {formatPeriod(edu.startDate, edu.endDate)}
                       </span>
                     </div>
                     <p className="text-primary text-sm">{edu.institution}</p>
                     {edu.description && (
-                      <p className="text-sm text-muted-foreground mt-1">
+                      <p className="text-sm text-muted-foreground mt-1 max-w-[62ch] print:max-w-none">
                         {edu.description[language]}
                       </p>
                     )}
@@ -208,8 +247,11 @@ const Resume = () => {
               </div>
             </section>
 
-            {/* Pesquisa e apresentações. Vem logo depois da Formação porque
-                é leitura de currículo acadêmico: quem abre este arquivo por
+            {/* Trabalhos apresentados. Só entra aqui o que foi submetido,
+                aceito e apresentado, com autoria e orientação como o evento
+                registrou. A iniciação científica é vínculo, não submissão:
+                fica em Experiência, e o que ela produzir cai neste bloco.
+                Vem logo depois da Formação porque quem abre este arquivo por
                 causa de uma vaga de pesquisa procura isto antes da stack. */}
             <section className="mb-10 print:mb-4">
               <div className="flex items-center gap-3 mb-6 print:mb-2">
@@ -231,12 +273,21 @@ const Resume = () => {
                       </span>
                     </div>
                     <p className="text-primary text-sm">{item.venue[language]}</p>
-                    <p className="text-sm text-muted-foreground mt-1">
-                      {item.description[language]}
+                    <p className="text-sm text-muted-foreground mt-1 max-w-[62ch] print:max-w-none">
+                      {(item.summary ?? item.description)[language]}
                     </p>
+                    {item.summary && (
+                      <details className="mt-1 max-w-[62ch] print:hidden">
+                        <summary className="cursor-pointer font-mono text-xs text-primary">
+                          {t.projects.details}
+                          <span className="sr-only">: {item.title[language]}</span>
+                        </summary>
+                        <p className="mt-1 text-sm text-muted-foreground">{item.description[language]}</p>
+                      </details>
+                    )}
                     {/* Mono porque é ficha catalográfica, não prosa: tipo de
                         contribuição, autoria na ordem da submissão, orientação. */}
-                    <p className="font-mono text-xs text-muted-foreground mt-2">
+                    <p className="font-mono text-xs text-muted-foreground mt-2 max-w-[62ch] print:max-w-none">
                       {item.kind[language]}
                       {" · "}
                       {item.authors.join(", ")}
@@ -262,7 +313,7 @@ const Resume = () => {
                 {skillGroups.map((group) => (
                   <div key={group.title}>
                     <h3 className="font-mono text-primary text-xs mb-2">{group.title}</h3>
-                    <p className="text-sm text-muted-foreground">{group.items.join(" · ")}</p>
+                    <p className="text-sm text-muted-foreground max-w-[62ch] print:max-w-none">{group.items.join(" · ")}</p>
                   </div>
                 ))}
               </div>
@@ -291,10 +342,10 @@ const Resume = () => {
                         </a>
                       )}
                     </div>
-                    <p className="text-sm text-muted-foreground mb-1">
-                      {project.description[language]}
+                    <p className="text-sm text-muted-foreground mb-1 max-w-[62ch] print:max-w-none">
+                      {(project.summary ?? project.description)[language]}
                     </p>
-                    <p className="font-mono text-xs text-muted-foreground">
+                    <p className="font-mono text-xs text-muted-foreground max-w-[62ch] print:max-w-none">
                       {project.techStack.join(" · ")}
                     </p>
                   </article>
@@ -324,7 +375,7 @@ const Resume = () => {
               </div>
             </section>
 
-            <p className="font-mono text-xs text-muted-foreground border-t border-border pt-6">
+            <p className="font-mono text-xs text-muted-foreground border-t border-border pt-6 max-w-[62ch] print:max-w-none">
               {t.resume.updatedIn} {updatedAt}
             </p>
           </div>

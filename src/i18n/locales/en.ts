@@ -17,9 +17,9 @@ export const en: TranslationKeys = {
 
     // Hero Section
     hero: {
-        role: "Computer Engineering at CEFET-MG",
+        role: "Computer Engineering at UFCIMG",
         summary:
-            "I designed the Formula CEFAST team's embedded electronics and later ran its IT area.",
+            "I work on backend, data and infrastructure. My most complete project is the Formula CEFAST membership platform, in production since February 2026.",
         viewProjects: "View projects",
         contactMe: "Contact",
     },
@@ -31,10 +31,10 @@ export const en: TranslationKeys = {
         // one artifact. It must not restate the timeline: Experience and
         // Projects already do, with dates.
         paragraphs: {
-            p1: "I like working on both sides: hardware and software. At Formula CEFAST that is literal. I drew boards in Altium for the car, and later I was the one responsible for the servers, the forum and the team's membership platform.",
+            p1: "I started out drawing boards in Altium and moved to software. What interests me now is the whole path of a system: the data model, the service that exposes it, the container it runs in and the deployment.",
             // TODO(bernardo): rule 5, one sentence about something still
             // unresolved does more here than any adjective. Keep in sync with pt.ts.
-            p2: "In practice the week alternates between very different things: PCB layout, the CAN bus and firmware on one side; containers, a reverse proxy, a database and deployment on the other. What interests me is the seam between them, when a firmware problem turns into an infrastructure problem.",
+            p2: "Hardware left me one habit: test before trusting. On the membership platform, paying a real Pix in production exposed a bug the tests missed: the screen confirmed the payment while the member stayed pending. I stopped new features, audited the code and put payments under automated tests.",
             // TODO(bernardo): the human line. Empty means it is not rendered.
             p3: "",
         },
@@ -63,6 +63,8 @@ export const en: TranslationKeys = {
     projects: {
         title: "Projects",
         otherProjects: "Other Projects",
+        details: "Details",
+        showMore: "Show the other {n} projects",
     },
 
 
@@ -70,7 +72,7 @@ export const en: TranslationKeys = {
     contact: {
         title: "Contact",
         description:
-            "Open to conversations about embedded systems, infrastructure and cryptography, and to internship and research opportunities. Email is the most direct way to reach me.",
+            "Open to conversations about backend, data, infrastructure and cryptography, and to internship and research opportunities. Email is the most direct way to reach me.",
         emailLabel: "Email",
         githubLabel: "GitHub",
         linkedinLabel: "LinkedIn",
@@ -87,14 +89,14 @@ export const en: TranslationKeys = {
     // Per-route SEO
     seo: {
         home: {
-            title: "Bernardo Rocha | Embedded systems and infrastructure",
+            title: "Bernardo Rocha | Data, backend and infrastructure",
             description:
-                "Computer Engineering student at CEFET-MG. Embedded electronics, telemetry and infrastructure on the Formula CEFAST team.",
+                "Computer Engineering student at UFCIMG, formerly CEFET-MG. Backend, data and infrastructure, from the membership platform to the servers of the Formula CEFAST team.",
         },
         resume: {
             title: "Resume | Bernardo Rocha",
             description:
-                "Education, experience, research and projects of Bernardo Vieira Rocha, Computer Engineering at CEFET-MG.",
+                "Education, experience, research and projects of Bernardo Vieira Rocha, Computer Engineering at UFCIMG.",
         },
         notFound: {
             title: "Page not found | Bernardo Rocha",
@@ -113,13 +115,13 @@ export const en: TranslationKeys = {
     resume: {
         downloadPdf: "Save as PDF",
         backHome: "Back",
-        role: "Computer Engineering (CEFET-MG)",
+        role: "Computer Engineering (UFCIMG)",
         summary:
-            "I study Computer Engineering at CEFET-MG. On the Formula CEFAST SAE team I designed electronic modules in Altium Designer and later served as Head of IT, owning the stack, the infrastructure and the people in the area.",
+            "I study Computer Engineering at UFCIMG, formerly CEFET-MG, and work on backend, data and infrastructure. On the Formula CEFAST SAE team I created and led the IT area, owning the stack, the infrastructure and the people in it, after starting as an electronic designer in Altium Designer. I also do undergraduate research in hardware verification, writing automated testbenches for the Verilog HDL modules of the NES core on the MiSTer FPGA platform.",
         sections: {
             experience: "Experience",
             education: "Education",
-            research: "Research and Talks",
+            research: "Presented Work",
             skills: "Technical Skills",
             projects: "Projects",
             certifications: "Certifications",

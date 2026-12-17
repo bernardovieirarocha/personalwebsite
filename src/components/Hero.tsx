@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Github, Linkedin, Mail } from "lucide-react";
 import { useTranslation } from "@/i18n";
@@ -61,6 +62,14 @@ const Hero = () => {
                   <Icon className="h-5 w-5" aria-hidden="true" />
                 </a>
               ))}
+              {/* O currículo a um clique, sem abrir o menu: é o que o
+                  recrutador procura primeiro. */}
+              <Link
+                to="/resume"
+                className="ml-1 inline-flex h-11 items-center rounded-md border border-border px-4 font-mono text-xs text-muted-foreground transition-colors duration-fast hover:border-border-strong hover:text-primary"
+              >
+                {t.nav.resumeSite}
+              </Link>
             </div>
           </div>
 

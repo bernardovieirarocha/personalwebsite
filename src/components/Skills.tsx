@@ -9,9 +9,9 @@ const Skills = () => {
   const categories = [
     { title: t.skills.categories.languages, items: skills.languages },
     { title: t.skills.categories.backend, items: skills.backend },
-    { title: t.skills.categories.embedded, items: skills.embedded },
     { title: t.skills.categories.devops, items: skills.devops },
     { title: t.skills.categories.frontend, items: skills.frontend },
+    { title: t.skills.categories.embedded, items: skills.embedded },
   ];
 
   return (
