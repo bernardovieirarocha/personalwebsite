@@ -78,15 +78,15 @@ export const pt = {
   contact: {
     title: "Contato",
     description:
-      "Aberto a conversas sobre backend, dados, infraestrutura e criptografia, e a oportunidades de estágio e pesquisa. O e‑mail é o caminho mais direto.",
-    emailLabel: "E-mail",
+      "Aberto a conversas sobre backend, dados, infraestrutura e criptografia, e a oportunidades de estágio e pesquisa. O LinkedIn é o caminho mais direto.",
     githubLabel: "GitHub",
     linkedinLabel: "LinkedIn",
+    linkedinHandle: "bernardovrocha",
     // Contact.tsx já pedia esta chave; ela nunca existiu em nenhum
     // idioma, então o card de localização renderizava sem rótulo.
     locationLabel: "Localização",
     location: "Belo Horizonte, MG, Brasil",
-    sendMessage: "Mandar um e-mail",
+    sendMessage: "Falar no LinkedIn",
   },
 
   // Footer

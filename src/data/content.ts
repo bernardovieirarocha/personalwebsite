@@ -9,8 +9,8 @@ export const personalInfo = {
     name: "Bernardo Rocha",
     fullName: "Bernardo Vieira Rocha",
     initials: "BVR",
-    email: "b.vieira.rocha@gmail.com",
-    // Telefone removido de propósito: este objeto vai inteiro para o bundle público.
+    // Sem telefone e sem e-mail, por decisão do dono (dez/2026): este objeto
+    // vai inteiro para o bundle público. O contato é pelo LinkedIn.
     // Contato pessoal fica só no PDF do currículo, enviado sob demanda.
     location: {
         city: "Belo Horizonte",

@@ -77,13 +77,13 @@ export const en: TranslationKeys = {
     contact: {
         title: "Contact",
         description:
-            "Open to conversations about backend, data, infrastructure and cryptography, and to internship and research opportunities. Email is the most direct way to reach me.",
-        emailLabel: "Email",
+            "Open to conversations about backend, data, infrastructure and cryptography, and to internship and research opportunities. LinkedIn is the most direct way to reach me.",
         githubLabel: "GitHub",
         linkedinLabel: "LinkedIn",
+        linkedinHandle: "bernardovrocha",
         locationLabel: "Location",
         location: "Belo Horizonte, MG, Brazil",
-        sendMessage: "Send an email",
+        sendMessage: "Message me on LinkedIn",
     },
 
     // Footer

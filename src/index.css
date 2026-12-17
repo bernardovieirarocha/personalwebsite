@@ -370,7 +370,7 @@
   }
 
   /* A URL não aparece no papel, então o azul sublinhado não informa
-     nada: o texto do link já é o e-mail e o usuário de cada perfil. */
+     nada: o texto do link já é o usuário de cada perfil. */
   a {
     color: inherit;
     text-decoration: none;

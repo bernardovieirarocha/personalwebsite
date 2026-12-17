@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { ArrowLeft, ExternalLink, Github, Linkedin, Mail, MapPin, Printer } from "lucide-react";
+import { ArrowLeft, ExternalLink, Github, Linkedin, MapPin, Printer } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Seo from "@/components/Seo";
 import SectionHeading from "@/components/SectionHeading";
@@ -109,15 +109,6 @@ const Resume = () => {
               <p className="text-lead text-muted-foreground mb-5 print:text-base print:mb-3">{t.resume.role}</p>
 
               <ul className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-muted-foreground">
-                <li>
-                  <a
-                    href={`mailto:${personalInfo.email}`}
-                    className="flex items-center gap-1.5 hover:text-primary transition-colors"
-                  >
-                    <Mail className="w-4 h-4 shrink-0" aria-hidden="true" />
-                    {personalInfo.email}
-                  </a>
-                </li>
                 <li>
                   <a
                     href={socialLinks.github}

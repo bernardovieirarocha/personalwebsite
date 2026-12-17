@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { Github, Linkedin, Mail } from "lucide-react";
+import { Github, Linkedin } from "lucide-react";
 import { useTranslation } from "@/i18n";
 import { personalInfo, socialLinks } from "@/data/content";
 import CircuitTraces from "./CircuitTraces";
@@ -48,7 +48,6 @@ const Hero = () => {
               {[
                 { href: socialLinks.github, label: t.contact.githubLabel, Icon: Github },
                 { href: socialLinks.linkedin, label: t.contact.linkedinLabel, Icon: Linkedin },
-                { href: `mailto:${personalInfo.email}`, label: t.contact.emailLabel, Icon: Mail },
               ].map(({ href, label, Icon }) => (
                 <a
                   key={label}

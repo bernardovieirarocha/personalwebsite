@@ -78,7 +78,8 @@ e artigo de RSA-OAEP. Não reintroduzir.
    é conteúdo melhor que silêncio.
 6. **PT e EN sempre juntos.** Nenhum PR pode adicionar uma chave em um idioma só.
    O site é bilíngue completo: meio-traduzido é pior que monolíngue.
-7. **Sem dado pessoal sensível no bundle.** Sem telefone, sem endereço. E-mail é o único canal.
+7. **Sem dado pessoal sensível no bundle.** Sem telefone, sem endereço e sem e-mail (decisão do
+   dono, dez/2026). O contato é pelo LinkedIn; GitHub e LinkedIn são os únicos canais públicos.
 8. **Nenhuma chave de API com prefixo `VITE_`.** Tudo com `VITE_` vai para o JavaScript público.
    Chamada autenticada → Netlify Function em `netlify/functions/`.
 9. **Sem travessão (`—`).** Não usar em texto do site, em comentário de código, em README
