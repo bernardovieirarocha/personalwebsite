@@ -264,7 +264,10 @@ export function groupExperience(list: WorkExperience[]): ExperienceGroup[] {
 // ============================================
 
 export type Education = {
-    institution: string;
+    institution: {
+        pt: string;
+        en: string;
+    };
     degree: {
         pt: string;
         en: string;
@@ -280,7 +283,10 @@ export type Education = {
 
 export const education: Education[] = [
     {
-        institution: "Universidade Federal de Ciência e Inovação de Minas Gerais (UFCIMG), antigo CEFET-MG",
+        institution: {
+            pt: "Universidade Federal de Ciência e Inovação de Minas Gerais (UFCIMG), antigo CEFET-MG",
+            en: "Universidade Federal de Ciência e Inovação de Minas Gerais (UFCIMG), formerly CEFET-MG",
+        },
         degree: {
             pt: "Bacharelado em Engenharia de Computação",
             en: "Bachelor's in Computer Engineering",
@@ -294,7 +300,7 @@ export const education: Education[] = [
         logo: "/ufcimg.png",
     },
     {
-        institution: "Pontifícia Universidade Católica de Minas Gerais (PUC Minas)",
+        institution: { pt: "Pontifícia Universidade Católica de Minas Gerais (PUC Minas)", en: "Pontifícia Universidade Católica de Minas Gerais (PUC Minas)" },
         degree: {
             pt: "Bacharelado em Ciência da Computação",
             en: "Bachelor's in Computer Science",
@@ -308,7 +314,7 @@ export const education: Education[] = [
         logo: "/pucminas.png",
     },
     {
-        institution: "Colégio Magnum Agostiniano Cidade Nova",
+        institution: { pt: "Colégio Magnum Agostiniano Cidade Nova", en: "Colégio Magnum Agostiniano Cidade Nova" },
         degree: {
             pt: "Ensino Médio Completo",
             en: "High School Diploma",
@@ -490,7 +496,11 @@ export type ProjectImage = {
 };
 
 export type Project = {
-    title: string;
+    /** Nome em PT e EN: nome próprio repete o mesmo texto nos dois. */
+    title: {
+        pt: string;
+        en: string;
+    };
     /**
      * Versão curta, de até duas linhas, que aparece no card da home. A
      * `description` completa fica em "Detalhes" e no /resume. Sem `summary`, o
@@ -514,7 +524,7 @@ export type Project = {
 export const projects: Project[] = [
     // ── EM DESTAQUE ─────────────────────────────────────────────────────────
     {
-        title: "Plataforma de Sócios da Fórmula CEFAST",
+        title: { pt: "Plataforma de Sócios da Fórmula CEFAST", en: "Formula CEFAST membership platform" },
         summary: {
             pt: "Sistema de sócios da equipe, em produção desde fevereiro de 2026: cadastro, planos, pagamentos e área do associado. Spring Boot e Next.js em containers numa VPS.",
             en: "The team's membership system, in production since February 2026: sign-up, plans, payments and a member area. Spring Boot and Next.js in containers on a VPS.",
@@ -539,7 +549,7 @@ export const projects: Project[] = [
         featured: true,
     },
     {
-        title: "Datapath Vivo",
+        title: { pt: "Datapath Vivo", en: "Datapath Vivo" },
         summary: {
             pt: "Ferramenta web da monitoria de AOC I: o aluno digita uma instrução MIPS e acompanha o caminho dela no datapath monociclo, etapa por etapa, com o valor em cada fio.",
             en: "A web tool from my Computer Architecture TA work: a student types a MIPS instruction and follows its path through the single-cycle datapath, stage by stage, with the value on every wire.",
@@ -564,7 +574,7 @@ export const projects: Project[] = [
         featured: true,
     },
     {
-        title: "FlixMate",
+        title: { pt: "FlixMate", en: "FlixMate" },
         summary: {
             pt: "Recomendação de filmes com matching entre usuários, feita em dupla, com um motor próprio em Python que combina filtragem colaborativa e filtro por conteúdo.",
             en: "Movie recommendations with matching between users, built with a teammate, on a Python engine of our own that combines collaborative and content-based filtering.",
@@ -590,7 +600,7 @@ export const projects: Project[] = [
     },
     // ── OUTROS ──────────────────────────────────────────────────────────────
     {
-        title: "CriptoEscape",
+        title: { pt: "CriptoEscape", en: "CriptoEscape" },
         summary: {
             pt: "Plataforma no ar para o primeiro contato com criptografia: cinco salas e 42 módulos, da cifra de César à pós-quântica, com desafios que o sistema confere.",
             en: "A live platform for a first contact with cryptography: five rooms and 42 modules, from the Caesar cipher to post-quantum, with challenges the system checks.",
@@ -605,13 +615,13 @@ export const projects: Project[] = [
             pt: "Plataforma no ar para o primeiro contato com criptografia: cinco salas em sequência, 42 módulos ao todo, da cifra de César e da aritmética modular até criptografia simétrica, RSA, curvas elípticas e uma introdução à pós-quântica. Cada sala termina num desafio em que o participante faz a conta à mão e o sistema confere. Somos três estudantes de Engenharia de Computação do CEFET-MG: respondo pela aplicação Next.js, pelas contas e pela progressão de salas no Supabase, e pelo deploy. Ainda não foi usada por uma turma, e a aplicação piloto com pré-teste e pós-teste é o próximo passo.",
             en: "A live platform for a first contact with cryptography: five rooms in sequence, 42 modules in total, from the Caesar cipher and modular arithmetic through symmetric cryptography, RSA, elliptic curves and an introduction to post-quantum. Each room ends in a challenge where the participant works the arithmetic out by hand and the system checks it. We are three Computer Engineering students at CEFET-MG: I own the Next.js application, the accounts and room progression on Supabase, and the deployment. No class has used it yet, and a pilot run with pre-test and post-test is the next step.",
         },
-        techStack: ["Next.js", "React", "Supabase", "MDX", "Criptografia", "ECC"],
+        techStack: ["Next.js", "React", "Supabase", "MDX", "ECC"],
         liveUrl: "https://criptoescape.com",
         // Não há repositório público: o código está fechado enquanto a
         // plataforma não passa pela aplicação piloto.
     },
     {
-        title: "DXD Analyser",
+        title: { pt: "DXD Analyser", en: "DXD Analyser" },
         summary: {
             pt: "Transforma ensaios brutos do Dewesoft (.dxd) da bancada de motor em CSV pronto para análise: recorta um ciclo fechado, alinha os 215 canais e reamostra por ângulo.",
             en: "Turns raw Dewesoft (.dxd) engine-bench runs into analysis-ready CSV: it slices one closed cycle, aligns the 215 channels and resamples them by crank angle.",
@@ -635,7 +645,7 @@ export const projects: Project[] = [
         ],
     },
     {
-        title: "Eletrônica e telemetria do carro",
+        title: { pt: "Eletrônica e telemetria do carro", en: "Car electronics and telemetry" },
         summary: {
             pt: "Eletrônica embarcada e telemetria do carro de Fórmula SAE. Contribuí com o firmware do ESP32 e com o relay em VPS que leva os dados do carro, em tempo real, a computadores autorizados.",
             en: "Embedded electronics and telemetry for the Formula SAE car. I contributed to the ESP32 firmware and to the VPS relay that streams the car's data, in real time, to authorized computers.",
@@ -681,7 +691,7 @@ export const projects: Project[] = [
     },
 
     {
-        title: "Homelab em Proxmox e ZFS",
+        title: { pt: "Homelab em Proxmox e ZFS", en: "Proxmox and ZFS homelab" },
         description: {
             pt: "Infraestrutura doméstica em Proxmox VE com storage ZFS: containers de serviços, proxy reverso com TLS, DNS local, acesso remoto zero-trust e monitoramento. Documentado em MkDocs enquanto é construído.",
             en: "Home infrastructure on Proxmox VE with ZFS storage: service containers, a reverse proxy with TLS, local DNS, zero-trust remote access and monitoring. Documented in MkDocs as it is built.",
@@ -701,7 +711,7 @@ export const projects: Project[] = [
         // TODO(bernardo): publicar o homelabdocs num repo e linkar aqui.
     },
     {
-        title: "Site da Fórmula CEFAST",
+        title: { pt: "Site da Fórmula CEFAST", en: "Formula CEFAST website" },
         description: {
             pt: "Site institucional da equipe, construído em Next.js com shadcn/ui.",
             en: "The team's public website, built with Next.js and shadcn/ui.",
@@ -721,7 +731,7 @@ export const projects: Project[] = [
         liveUrl: "https://formulacefast.com.br",
     },
     {
-        title: "CORE (Cefast Operational Real-Time Engine)",
+        title: { pt: "CORE (Cefast Operational Real-Time Engine)", en: "CORE (Cefast Operational Real-Time Engine)" },
         summary: {
             pt: "Protótipo navegável da plataforma operacional que propusemos na Business Presentation da FSAE Brasil 2026, com dados simulados para a apresentação ser ensaiável.",
             en: "A navigable prototype of the operations platform we proposed at the FSAE Brasil 2026 Business Presentation, with simulated data so the pitch could be rehearsed.",
@@ -739,7 +749,7 @@ export const projects: Project[] = [
         liveUrl: "https://core-ia-iota.vercel.app/",
     },
     {
-        title: "Migração do fórum: phpBB para NodeBB",
+        title: { pt: "Migração do fórum: phpBB para NodeBB", en: "Forum migration: phpBB to NodeBB" },
         description: {
             pt: "Migração do fórum da equipe, incluindo a transferência do conteúdo existente e o novo deploy em Docker numa VPS.",
             en: "Migrated the team's forum, including moving the existing content and redeploying it with Docker on a VPS.",
@@ -747,7 +757,7 @@ export const projects: Project[] = [
         techStack: ["NodeBB", "Docker", "Nginx", "Linux"],
     },
     {
-        title: "BatterySafe",
+        title: { pt: "BatterySafe", en: "BatterySafe" },
         summary: {
             pt: "Protótipo de app de saúde de bateria de veículo elétrico, feito para a proposta que apresentamos na competição Jump Start da SAE BRASIL. Os dados são simulados.",
             en: "A battery-health app prototype for an electric vehicle, built for the proposal we presented at SAE BRASIL's Jump Start competition. The data is simulated.",
@@ -760,7 +770,7 @@ export const projects: Project[] = [
         githubUrl: "https://github.com/bernardovieirarocha/battersafe",
     },
     {
-        title: "RustCraft",
+        title: { pt: "RustCraft", en: "RustCraft" },
         description: {
             pt: "Jogo sandbox em Rust, organizado como workspace com crates separados por responsabilidade. O objetivo é aprender a linguagem construindo algo maior que um exercício.",
             en: "A sandbox game in Rust, organized as a workspace with crates split by responsibility. The point is learning the language by building something larger than an exercise.",
@@ -769,7 +779,7 @@ export const projects: Project[] = [
         githubUrl: "https://github.com/bernardovieirarocha/RustCraft",
     },
     {
-        title: "Class2Cal",
+        title: { pt: "Class2Cal", en: "Class2Cal" },
         description: {
             pt: "Converte a grade horária da faculdade em um calendário no formato iCalendar (.ics), a partir de CSV e JSON.",
             en: "Turns the university class schedule into an iCalendar (.ics) file, from CSV and JSON input.",

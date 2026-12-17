@@ -39,7 +39,7 @@ const ProjectText = ({
         <summary className="cursor-pointer font-mono text-xs text-primary hover:text-foreground">
           {detailsLabel}
           {/* Nove "Detalhes" iguais não dizem nada a quem ouve a página. */}
-          <span className="sr-only">: {project.title}</span>
+          <span className="sr-only">: {project.title[language]}</span>
         </summary>
         <p className="mt-2 max-w-[62ch] text-sm text-muted-foreground">{project.description[language]}</p>
       </details>
@@ -59,7 +59,7 @@ const FeaturedProject = ({
 }) => (
   <article className="rounded-lg border border-border bg-surface p-6 transition-colors duration-fast hover:border-border-strong sm:p-8">
     <div className="flex items-start justify-between gap-4">
-      <h3 className="text-lead font-bold text-foreground [text-wrap:balance]">{project.title}</h3>
+      <h3 className="text-lead font-bold text-foreground [text-wrap:balance]">{project.title[language]}</h3>
       <ProjectLinks project={project} />
     </div>
 
@@ -111,32 +111,36 @@ const FeaturedProject = ({
   </article>
 );
 
-const ProjectLinks = ({ project }: { project: Project }) => (
-  <div className="flex shrink-0 items-center gap-1">
-    {project.githubUrl && (
-      <a
-        href={project.githubUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label={`${project.title} no GitHub`}
-        className="grid h-9 w-9 place-items-center rounded-md text-muted-foreground transition-colors duration-fast hover:text-primary"
-      >
-        <Github className="h-4 w-4" aria-hidden="true" />
-      </a>
-    )}
-    {project.liveUrl && (
-      <a
-        href={project.liveUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label={`${project.title}, site`}
-        className="grid h-9 w-9 place-items-center rounded-md text-muted-foreground transition-colors duration-fast hover:text-primary"
-      >
-        <ExternalLink className="h-4 w-4" aria-hidden="true" />
-      </a>
-    )}
-  </div>
-);
+const ProjectLinks = ({ project }: { project: Project }) => {
+  const { t, language } = useTranslation();
+  const name = project.title[language];
+  return (
+    <div className="flex shrink-0 items-center gap-1">
+      {project.githubUrl && (
+        <a
+          href={project.githubUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={t.projects.githubLabel.replace("{name}", name)}
+          className="grid h-9 w-9 place-items-center rounded-md text-muted-foreground transition-colors duration-fast hover:text-primary"
+        >
+          <Github className="h-4 w-4" aria-hidden="true" />
+        </a>
+      )}
+      {project.liveUrl && (
+        <a
+          href={project.liveUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={t.projects.liveLabel.replace("{name}", name)}
+          className="grid h-9 w-9 place-items-center rounded-md text-muted-foreground transition-colors duration-fast hover:text-primary"
+        >
+          <ExternalLink className="h-4 w-4" aria-hidden="true" />
+        </a>
+      )}
+    </div>
+  );
+};
 
 
 /** Card de "Outros projetos". */
@@ -151,7 +155,7 @@ const OtherProject = ({
 }) => (
   <li className="rounded-lg border border-border p-5 transition-colors duration-fast hover:border-border-strong">
     <div className="flex items-start justify-between gap-3">
-      <h4 className="text-sm font-bold text-foreground [text-wrap:balance]">{project.title}</h4>
+      <h4 className="text-sm font-bold text-foreground [text-wrap:balance]">{project.title[language]}</h4>
       <ProjectLinks project={project} />
     </div>
     <ProjectText project={project} language={language} detailsLabel={detailsLabel} className="mt-2" />
@@ -198,7 +202,7 @@ const Projects = () => {
               seguinte, e o vão grande era para compensar a ausência dela. */}
           <div className="space-y-6">
             {featured.map((project) => (
-              <FeaturedProject key={project.title} project={project} language={language} detailsLabel={t.projects.details} />
+              <FeaturedProject key={project.title[language]} project={project} language={language} detailsLabel={t.projects.details} />
             ))}
           </div>
 
@@ -222,7 +226,7 @@ const Projects = () => {
           */}
           <ul className="grid gap-4 sm:grid-cols-2">
             {othersFirst.map((project) => (
-              <OtherProject key={project.title} project={project} language={language} detailsLabel={t.projects.details} />
+              <OtherProject key={project.title[language]} project={project} language={language} detailsLabel={t.projects.details} />
             ))}
           </ul>
 
@@ -235,7 +239,7 @@ const Projects = () => {
               </summary>
               <ul className="grid gap-4 sm:grid-cols-2">
                 {othersRest.map((project) => (
-                  <OtherProject key={project.title} project={project} language={language} detailsLabel={t.projects.details} />
+                  <OtherProject key={project.title[language]} project={project} language={language} detailsLabel={t.projects.details} />
                 ))}
               </ul>
             </details>

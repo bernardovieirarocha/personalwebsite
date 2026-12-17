@@ -67,6 +67,8 @@ export const pt = {
     otherProjects: "Outros Projetos",
     details: "Detalhes",
     showMore: "Ver os outros {n} projetos",
+    githubLabel: "{name} no GitHub",
+    liveLabel: "Site de {name}",
   },
 
   // Contact Section

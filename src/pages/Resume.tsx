@@ -225,7 +225,7 @@ const Resume = () => {
               <div className="space-y-5 print:space-y-3">
                 {education.map((edu) => (
                   <article
-                    key={`${edu.institution}-${edu.startDate}`}
+                    key={`${edu.institution.pt}-${edu.startDate}`}
                     className="relative pl-6 print:pl-0 border-l-2 print:border-l-0 border-border"
                   >
                     <div className="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-background border-2 border-primary print:hidden" />
@@ -236,7 +236,7 @@ const Resume = () => {
                         {formatPeriod(edu.startDate, edu.endDate)}
                       </span>
                     </div>
-                    <p className="text-primary text-sm">{edu.institution}</p>
+                    <p className="text-primary text-sm">{edu.institution[language]}</p>
                     {edu.description && (
                       <p className="text-sm text-muted-foreground mt-1 max-w-[62ch] print:max-w-none">
                         {edu.description[language]}
@@ -327,15 +327,15 @@ const Resume = () => {
               </div>
               <div className="space-y-4 print:space-y-2.5">
                 {featuredProjects.map((project) => (
-                  <article key={project.title}>
+                  <article key={project.title.pt}>
                     <div className="flex items-center gap-2 mb-1">
-                      <h3 className="font-semibold">{project.title}</h3>
+                      <h3 className="font-semibold">{project.title[language]}</h3>
                       {project.githubUrl && (
                         <a
                           href={project.githubUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          aria-label={`${project.title} no GitHub`}
+                          aria-label={t.projects.githubLabel.replace("{name}", project.title[language])}
                           className="text-muted-foreground hover:text-primary transition-colors print:hidden"
                         >
                           <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />

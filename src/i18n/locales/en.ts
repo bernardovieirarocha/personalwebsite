@@ -65,6 +65,8 @@ export const en: TranslationKeys = {
         otherProjects: "Other Projects",
         details: "Details",
         showMore: "Show the other {n} projects",
+        githubLabel: "{name} on GitHub",
+        liveLabel: "{name} website",
     },
 
 

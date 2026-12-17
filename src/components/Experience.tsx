@@ -107,14 +107,14 @@ const Experience = () => {
             {education
               .filter((item) => item.description)
               .map((item) => (
-                <li key={item.institution} className="border-t border-border pt-4">
+                <li key={item.institution.pt} className="border-t border-border pt-4">
                   <div className="flex items-baseline justify-between gap-3">
                     <h4 className="text-sm font-medium text-foreground">{item.degree[language]}</h4>
                     <span className="shrink-0 font-mono text-xs text-muted-foreground">
                       {`${formatDate(item.startDate, language)}–${formatDate(item.endDate, language)}`}
                     </span>
                   </div>
-                  <p className="mt-1 text-sm text-muted-foreground">{item.institution}</p>
+                  <p className="mt-1 text-sm text-muted-foreground">{item.institution[language]}</p>
                 </li>
               ))}
           </ol>
