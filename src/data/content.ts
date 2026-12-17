@@ -375,7 +375,7 @@ export const research: ResearchEntry[] = [
             en: "Abstract and talk",
         },
         // Apresentado em 22/08/2026.
-        date: "08/2026",
+        date: "ago/2026",
         authors: [
             "Iago Soares Santana",
             "Bernardo Vieira Rocha",

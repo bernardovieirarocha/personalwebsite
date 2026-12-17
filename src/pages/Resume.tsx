@@ -28,6 +28,7 @@ import {
   socialLinks,
   workExperience,
   groupExperience,
+  formatDate,
   formatPeriod as formatPeriodFor,
 } from "@/data/content";
 
@@ -269,7 +270,7 @@ const Resume = () => {
                       <h3 className="font-semibold">{item.title[language]}</h3>
                       <span className="flex items-center gap-1.5 text-xs text-muted-foreground font-mono shrink-0">
                         <Calendar className="w-3 h-3" aria-hidden="true" />
-                        {item.date}
+                        {formatDate(item.date, language)}
                       </span>
                     </div>
                     <p className="text-primary text-sm">{item.venue[language]}</p>
@@ -336,6 +337,17 @@ const Resume = () => {
                           target="_blank"
                           rel="noopener noreferrer"
                           aria-label={`${project.title} no GitHub`}
+                          className="text-muted-foreground hover:text-primary transition-colors print:hidden"
+                        >
+                          <Github className="w-3.5 h-3.5" aria-hidden="true" />
+                        </a>
+                      )}
+                      {project.liveUrl && (
+                        <a
+                          href={project.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`${project.title}, site`}
                           className="text-muted-foreground hover:text-primary transition-colors print:hidden"
                         >
                           <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
