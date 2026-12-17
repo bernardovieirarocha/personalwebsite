@@ -1,5 +1,5 @@
 import { Head } from "vite-react-ssg";
-import { useTranslation } from "@/i18n";
+import { pathFor, useTranslation } from "@/i18n";
 
 export const SITE_URL = "https://bernardorocha.com";
 
@@ -7,7 +7,10 @@ type SeoProps = {
   /** Título da aba e do card social. Sem sufixo: ele é adicionado aqui. */
   title: string;
   description: string;
-  /** Caminho da rota, começando com "/". Vira canonical e og:url. */
+  /**
+   * Caminho da rota SEM prefixo de idioma, começando com "/". Vira canonical,
+   * og:url e os alternates hreflang; o prefixo /en é aplicado aqui.
+   */
   path: string;
   /** Imagem do card social, relativa à raiz. */
   image?: string;
@@ -38,7 +41,10 @@ const Seo = ({
   preloadImage,
 }: SeoProps) => {
   const { language } = useTranslation();
-  const url = `${SITE_URL}${path === "/" ? "/" : path}`;
+  const absolute = (p: string) => `${SITE_URL}${p}`;
+  const url = absolute(pathFor(path, language));
+  // A 404 não tem par traduzido indexável: sem alternates nela.
+  const hasAlternates = path !== "/404";
   const imageUrl = `${SITE_URL}${image}`;
 
   return (
@@ -47,6 +53,13 @@ const Seo = ({
       <title>{title}</title>
       <meta name="description" content={description} />
       <link rel="canonical" href={url} />
+      {hasAlternates && (
+        <link rel="alternate" hrefLang="pt-BR" href={absolute(pathFor(path, "pt"))} />
+      )}
+      {hasAlternates && <link rel="alternate" hrefLang="en" href={absolute(pathFor(path, "en"))} />}
+      {hasAlternates && (
+        <link rel="alternate" hrefLang="x-default" href={absolute(pathFor(path, "pt"))} />
+      )}
       {preloadImage && <link rel="preload" as="image" href={preloadImage} />}
 
       <meta property="og:type" content={type} />

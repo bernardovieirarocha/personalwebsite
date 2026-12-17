@@ -21,6 +21,10 @@ export const routes: RouteRecord[] = [
     children: [
       { index: true, element: <Index /> },
       { path: "resume", element: <Resume /> },
+      // Inglês: as mesmas páginas, com o idioma lido do prefixo da URL
+      // (src/i18n). Rotas próprias para que o build gere um HTML já em inglês.
+      { path: "en", element: <Index /> },
+      { path: "en/resume", element: <Resume /> },
       // "/404" é pré-renderizada para virar o dist/404.html que a Netlify serve.
       { path: "404", element: <NotFound /> },
       { path: "*", element: <NotFound /> },
@@ -29,4 +33,4 @@ export const routes: RouteRecord[] = [
 ];
 
 /** Caminhos que viram HTML estático no build. Mantenha em sincronia com `routes`. */
-export const SSG_ROUTES = ["/", "/resume"];
+export const SSG_ROUTES = ["/", "/resume", "/en", "/en/resume"];
