@@ -347,7 +347,7 @@ const Resume = () => {
                           href={project.liveUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          aria-label={`${project.title}, site`}
+                          aria-label={t.projects.liveLabel.replace("{name}", project.title[language])}
                           className="text-muted-foreground hover:text-primary transition-colors print:hidden"
                         >
                           <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
