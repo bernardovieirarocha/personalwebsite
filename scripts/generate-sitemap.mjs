@@ -28,13 +28,30 @@ if (routes.length === 0) {
 }
 
 const today = new Date().toISOString().slice(0, 10);
+const abs = (route) => `${SITE_URL}${route === "/" ? "/" : route}`;
+
+// Pares de idioma: "/en/x" é a versão inglesa de "/x" (ver src/i18n).
+// Cada URL lista as duas versões e o x-default (PT), espelhando os
+// <link rel="alternate" hreflang> que Seo.tsx escreve no HTML.
+const stripEn = (route) => (route === "/en" ? "/" : route.replace(/^\/en(?=\/)/, ""));
+const withEn = (base) => (base === "/" ? "/en" : `/en${base}`);
+
 const urls = routes
   .map((route) => {
-    const loc = `${SITE_URL}${route === "/" ? "/" : route}`;
-    const priority = route === "/" ? "1.0" : "0.8";
+    const base = stripEn(route);
+    const hasPair = routes.includes(base) && routes.includes(withEn(base));
+    const priority = base === "/" ? "1.0" : "0.8";
+    const alternates = hasPair
+      ? [
+          `    <xhtml:link rel="alternate" hreflang="pt-BR" href="${abs(base)}"/>`,
+          `    <xhtml:link rel="alternate" hreflang="en" href="${abs(withEn(base))}"/>`,
+          `    <xhtml:link rel="alternate" hreflang="x-default" href="${abs(base)}"/>`,
+        ]
+      : [];
     return [
       "  <url>",
-      `    <loc>${loc}</loc>`,
+      `    <loc>${abs(route)}</loc>`,
+      ...alternates,
       `    <lastmod>${today}</lastmod>`,
       `    <changefreq>monthly</changefreq>`,
       `    <priority>${priority}</priority>`,
@@ -44,7 +61,7 @@ const urls = routes
   .join("\n");
 
 const xml = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${urls}
 </urlset>
 `;

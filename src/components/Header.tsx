@@ -1,13 +1,15 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
-import { Link } from "react-router-dom";
-import { useTranslation } from "@/i18n";
+import { Link, useLocation } from "react-router-dom";
+import { pathFor, rememberLanguage, stripLocale, useTranslation } from "@/i18n";
 
 const useIsomorphicLayoutEffect =
   typeof window !== "undefined" ? useLayoutEffect : useEffect;
 
 const LanguageToggle = () => {
-  const { language, setLanguage, t } = useTranslation();
+  const { language, t } = useTranslation();
+  const { pathname, hash } = useLocation();
+  const basePath = stripLocale(pathname);
 
   return (
     <div
@@ -16,11 +18,14 @@ const LanguageToggle = () => {
       className="flex items-center overflow-hidden rounded-md border border-border font-mono text-xs"
     >
       {(["pt", "en"] as const).map((code) => (
-        <button
+        // Link de verdade, não botão: cada idioma tem a sua URL pré-renderizada,
+        // então a troca funciona sem JS e o crawler segue o link.
+        <Link
           key={code}
-          type="button"
-          onClick={() => setLanguage(code)}
-          aria-pressed={language === code}
+          to={`${pathFor(basePath, code)}${hash}`}
+          onClick={() => rememberLanguage(code)}
+          hrefLang={code === "pt" ? "pt-BR" : "en"}
+          aria-current={language === code ? "true" : undefined}
           className={`px-2.5 py-1.5 uppercase transition-colors duration-fast ${
             language === code
               ? "bg-primary text-primary-foreground"
@@ -28,7 +33,7 @@ const LanguageToggle = () => {
           }`}
         >
           {code}
-        </button>
+        </Link>
       ))}
     </div>
   );
@@ -38,7 +43,7 @@ const Header = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
-  const { t } = useTranslation();
+  const { t, localePath } = useTranslation();
 
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 24);
@@ -137,7 +142,7 @@ const Header = () => {
               </a>
             ))}
             <Link
-              to="/resume"
+              to={localePath("/resume")}
               className="rounded-md border border-border-strong px-3 py-1.5 font-mono text-xs text-primary transition-colors duration-fast hover:bg-primary hover:text-primary-foreground"
             >
               {t.nav.resumeSite}
@@ -197,7 +202,7 @@ const Header = () => {
 
           <div className="container mt-auto flex items-center justify-between gap-4 px-6 py-8">
             <Link
-              to="/resume"
+              to={localePath("/resume")}
               onClick={closeMenu}
               className="rounded-md border border-border-strong px-4 py-2 font-mono text-sm text-primary"
             >

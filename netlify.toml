@@ -12,6 +12,45 @@
   # Quando o plugin for removido no painel, esta linha pode sair.
   NETLIFY_NEXT_PLUGIN_SKIP = "true"
 
+# Idioma: PT na raiz, EN em /en (HTML pré-renderizado nos dois). Quem chega
+# na raiz com o browser em inglês vai para /en antes de receber qualquer HTML.
+#
+# - `force = true` é obrigatório: "/" e "/resume" existem como arquivo, e sem
+#   force a Netlify serve o arquivo e ignora a regra.
+# - A regra de PT vem primeiro e reescreve para o próprio arquivo: um browser
+#   "pt-BR, en" casa com as duas, e a primeira que casa vence.
+# - O cookie `nf_lang` tem precedência sobre o Accept-Language. O seletor de
+#   idioma do site grava esse cookie (src/i18n), então quem escolheu PT com o
+#   browser em inglês não é jogado de volta para /en.
+# - 302, não 301: o destino depende do visitante e não pode ficar em cache.
+[[redirects]]
+  from = "/"
+  to = "/index.html"
+  status = 200
+  force = true
+  conditions = {Language = ["pt"]}
+
+[[redirects]]
+  from = "/resume"
+  to = "/resume.html"
+  status = 200
+  force = true
+  conditions = {Language = ["pt"]}
+
+[[redirects]]
+  from = "/"
+  to = "/en"
+  status = 302
+  force = true
+  conditions = {Language = ["en"]}
+
+[[redirects]]
+  from = "/resume"
+  to = "/en/resume"
+  status = 302
+  force = true
+  conditions = {Language = ["en"]}
+
 # O build é pré-renderizado (vite-react-ssg): cada rota vira um HTML estático
 # em dist/, então NÃO existe mais um rewrite "/* -> /index.html 200".
 # Um caminho inexistente cai no 404 real abaixo, como deve ser.

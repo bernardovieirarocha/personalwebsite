@@ -3,7 +3,7 @@ import Seo from "@/components/Seo";
 import { useTranslation } from "@/i18n";
 
 const NotFound = () => {
-  const { t } = useTranslation();
+  const { t, localePath } = useTranslation();
 
   return (
     <>
@@ -14,7 +14,7 @@ const NotFound = () => {
           <h1 className="mb-4 text-title font-bold">{t.notFound.title}</h1>
           <p className="mb-8 text-muted-foreground">{t.notFound.description}</p>
           <Link
-            to="/"
+            to={localePath("/")}
             className="font-mono text-sm px-4 py-2 rounded-md border border-primary/50 text-primary hover:bg-primary hover:text-primary-foreground transition-colors"
           >
             {t.notFound.backHome}

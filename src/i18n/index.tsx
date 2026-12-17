@@ -1,4 +1,5 @@
-import { createContext, useContext, useState, useEffect, ReactNode } from "react";
+import { createContext, useContext, useEffect, ReactNode } from "react";
+import { useLocation } from "react-router-dom";
 import { pt, TranslationKeys } from "./locales/pt";
 import { en } from "./locales/en";
 
@@ -6,8 +7,9 @@ export type Language = "pt" | "en";
 
 type LanguageContextType = {
     language: Language;
-    setLanguage: (lang: Language) => void;
     t: TranslationKeys;
+    /** Caminho da rota no idioma atual: localePath("/resume") vira "/en/resume" em inglês. */
+    localePath: (path: string) => string;
 };
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
@@ -17,60 +19,66 @@ const translations: Record<Language, TranslationKeys> = {
     en,
 };
 
-const STORAGE_KEY = "portfolio-language";
+/** Prefixo de URL de cada idioma. PT é o idioma da raiz; EN vive em /en. */
+const PREFIX: Record<Language, string> = { pt: "", en: "/en" };
 
-/** Preferência do visitante: localStorage primeiro, idioma do browser depois. */
-function detectLanguage(): Language {
-    if (typeof window === "undefined") return "pt";
-
-    try {
-        const stored = localStorage.getItem(STORAGE_KEY);
-        if (stored === "pt" || stored === "en") return stored;
-    } catch {
-        // Modo privado / storage bloqueado: cai no idioma do browser.
-    }
-
-    return navigator.language?.split("-")[0] === "pt" ? "pt" : "en";
+/** Idioma de um caminho de URL. A URL é a única fonte da verdade do idioma. */
+export function languageFromPath(pathname: string): Language {
+    return pathname === "/en" || pathname.startsWith("/en/") ? "en" : "pt";
 }
 
+/** Tira o prefixo de idioma: "/en/resume" vira "/resume", "/en" vira "/". */
+export function stripLocale(pathname: string): string {
+    if (languageFromPath(pathname) === "pt") return pathname || "/";
+    const rest = pathname.slice(PREFIX.en.length);
+    return rest === "" ? "/" : rest;
+}
+
+/** Caminho de uma rota (sem prefixo) num idioma: ("/", "en") vira "/en". */
+export function pathFor(path: string, language: Language): string {
+    const prefix = PREFIX[language];
+    if (!prefix) return path;
+    return path === "/" ? prefix : `${prefix}${path}`;
+}
+
+/**
+ * Grava a escolha explícita de idioma no cookie que a Netlify lê antes do
+ * Accept-Language (ver as regras de idioma em netlify.toml). Sem isso, quem
+ * tem o browser em inglês e clica em PT seria mandado de volta para /en na
+ * próxima visita à raiz.
+ */
+export function rememberLanguage(language: Language) {
+    try {
+        document.cookie = `nf_lang=${language}; path=/; max-age=31536000; samesite=lax`;
+    } catch {
+        // Sem cookie o site continua funcionando; só não lembra a escolha.
+    }
+}
+
+/**
+ * O idioma vem da URL, não de localStorage nem de navigator.language.
+ * Assim o HTML pré-renderizado de /en já sai em inglês (para crawlers e
+ * para quem ainda não carregou o JS), e o primeiro render do cliente bate
+ * com o do servidor, sem erro de hidratação.
+ *
+ * A escolha automática pelo idioma do browser acontece na borda, por
+ * redirect da Netlify (netlify.toml), antes de qualquer HTML ser servido.
+ */
 export function LanguageProvider({ children }: { children: ReactNode }) {
-    // Começa SEMPRE em "pt", que é o idioma com que as rotas são
-    // pré-renderizadas. Ler localStorage/navigator aqui no inicializador
-    // fazia o primeiro render do cliente divergir do HTML do servidor:
-    // React descartava a árvore inteira e re-renderizava no cliente
-    // (erros #418/#425), jogando fora o ganho do SSG. A preferência é
-    // aplicada logo depois da montagem, num efeito.
-    const [language, setLanguageState] = useState<Language>("pt");
-    const [hasHydrated, setHasHydrated] = useState(false);
+    const { pathname } = useLocation();
+    const language = languageFromPath(pathname);
 
     useEffect(() => {
-        setLanguageState(detectLanguage());
-        setHasHydrated(true);
-    }, []);
+        document.documentElement.lang = language === "pt" ? "pt-BR" : "en";
+    }, [language]);
 
-    useEffect(() => {
-        document.documentElement.lang = language;
-        // Só persiste depois que a detecção rodou, para não gravar o "pt"
-        // inicial por cima de uma preferência real do visitante.
-        if (!hasHydrated) return;
-        try {
-            localStorage.setItem(STORAGE_KEY, language);
-        } catch {
-            // Sem storage o site continua funcionando; só não lembra a escolha.
-        }
-    }, [language, hasHydrated]);
-
-    const setLanguage = (lang: Language) => {
-        setLanguageState(lang);
+    const value: LanguageContextType = {
+        language,
+        t: translations[language],
+        localePath: (path) => pathFor(path, language),
     };
 
-    const t = translations[language];
-
-    return (
-        <LanguageContext.Provider value={{ language, setLanguage, t }}>
-            {children}
-        </LanguageContext.Provider>
-    );
+    return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>;
 }
 
 export function useTranslation() {

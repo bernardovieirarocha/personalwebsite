@@ -93,6 +93,11 @@ e artigo de RSA-OAEP. Não reintroduzir.
 - `src/content/*` é validado por schema **Zod**: o build falha se um campo obrigatório faltar.
 - i18n é **tipado**. Não reintroduzir o padrão de chave plana em string (`t('nav.about')`) do
   repo `cv` antigo; ele falha silenciosamente.
+- **O idioma vem da URL.** PT na raiz, EN em `/en` (`/en`, `/en/resume`), cada um com HTML
+  pré-renderizado. Link interno usa `localePath("/rota")` de `useTranslation()`, nunca caminho
+  fixo. Rota nova entra em `routes.tsx`, `SSG_ROUTES` e `includedRoutes` nos dois idiomas.
+  A escolha automática pelo browser é redirect da Netlify (`netlify.toml`), com o cookie
+  `nf_lang` guardando a escolha explícita.
 - Um único `src/lib/utils.ts`. Não recriar `src/libs/`.
 - Componentes de `src/components/ui/` são shadcn: não editar à mão; regenerar quando preciso.
 - Toda animação respeita `prefers-reduced-motion`.

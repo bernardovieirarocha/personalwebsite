@@ -45,7 +45,7 @@ import {
  * (esconder a navegação, tirar a linha da timeline), não de cor.
  */
 const Resume = () => {
-  const { t, language } = useTranslation();
+  const { t, language, localePath } = useTranslation();
 
   // Data fixa: com new Date() o currículo dizia "atualizado" no mês em que
   // fosse aberto, e o HTML pré-renderizado saía com a data do build.
@@ -75,7 +75,7 @@ const Resume = () => {
         <header className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-lg border-b border-border print:hidden">
           <nav className="container px-6 h-16 flex items-center justify-between gap-4">
             <Link
-              to="/"
+              to={localePath("/")}
               className="flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors"
             >
               <ArrowLeft className="w-4 h-4" aria-hidden="true" />
