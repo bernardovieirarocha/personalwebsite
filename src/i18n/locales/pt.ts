@@ -35,7 +35,7 @@ export const pt = {
       p1: "Comecei desenhando placas em Altium e migrei para o software. O que me interessa hoje é o caminho inteiro de um sistema: o modelo de dados, o serviço que o expõe, o container onde ele roda e o deploy.",
       // TODO(bernardo): regra 5, uma frase sobre algo que ainda não está
       // resolvido faz mais por este parágrafo que qualquer adjetivo.
-      p2: "Do hardware ficou um hábito: testar antes de confiar. Na plataforma de sócios, pagar um Pix de verdade em produção revelou um bug que os testes não pegavam: a tela confirmava o pagamento e o sócio continuava pendente. Parei as funcionalidades novas, auditei o código e coloquei os pagamentos sob testes automatizados.",
+      p2: "Do hardware ficou um hábito: testar antes de confiar. Prefiro entregar um sistema menor e bem testado a uma funcionalidade que ninguém conferiu, e trato teste automatizado e deploy reproduzível como parte do trabalho, não como etapa final.",
       // TODO(bernardo): a linha humana, e só você tem essa. O modelo é o
       // Mitchell Hashimoto: não "sou apaixonado por aviação", mas "tenho
       // licença de piloto privado com habilitação por instrumentos".

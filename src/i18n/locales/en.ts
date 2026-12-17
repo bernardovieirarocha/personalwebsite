@@ -37,7 +37,7 @@ export const en: TranslationKeys = {
             p1: "I started out drawing boards in Altium and moved to software. What interests me now is the whole path of a system: the data model, the service that exposes it, the container it runs in and the deployment.",
             // TODO(bernardo): rule 5, one sentence about something still
             // unresolved does more here than any adjective. Keep in sync with pt.ts.
-            p2: "Hardware left me one habit: test before trusting. On the membership platform, paying a real Pix in production exposed a bug the tests missed: the screen confirmed the payment while the member stayed pending. I stopped new features, audited the code and put payments under automated tests.",
+            p2: "Hardware left me one habit: test before trusting. I would rather ship a smaller, well-tested system than a feature nobody has checked, and I treat automated tests and reproducible deploys as part of the work, not a final step.",
             // TODO(bernardo): the human line. Empty means it is not rendered.
             p3: "",
         },
